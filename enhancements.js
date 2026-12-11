@@ -122,16 +122,18 @@
       annRight.insertBefore(badge, annRight.firstChild);
     }
 
-    /* Quick "Ask an Advisor" Intent Drawer */
+    /* Quick "Direct Partner Desk" tucked cleanly into bottom-right FAB rail */
     var drawerTrigger = document.createElement('button');
     drawerTrigger.type = 'button';
     drawerTrigger.className = 'advisor-modal-trigger';
-    drawerTrigger.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Direct Partner Desk';
-    document.body.appendChild(drawerTrigger);
+    drawerTrigger.setAttribute('aria-label', 'Direct Partner Desk');
+    drawerTrigger.setAttribute('title', 'Direct Partner Desk');
+    drawerTrigger.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    fab.insertBefore(drawerTrigger, fab.firstChild);
 
     var drawer = document.createElement('div');
     drawer.className = 'advisor-drawer';
-    drawer.innerHTML = '<div class="advisor-drawer-head"><h4>Talk to a Senior Partner</h4><button type="button" class="advisor-drawer-close">&times;</button></div><p style="font-size:12px;color:#546478;margin-bottom:12px">Select your priority for instant routing:</p><div class="advisor-intent-list"><button type="button" class="advisor-intent-btn" data-intent="Review my Investment Portfolio"><span>Mutual Funds & Wealth</span> ↗</button><button type="button" class="advisor-intent-btn" data-intent="Tax Audit & GST Notice Query"><span>Taxation & Audit</span> ↗</button><button type="button" class="advisor-intent-btn" data-intent="Family Trust & Succession Planning"><span>Will & Succession</span> ↗</button><button type="button" class="advisor-intent-btn" data-intent="NRI Remittance & India Wealth Advisory"><span>NRI Advisory</span> ↗</button></div>';
+    drawer.innerHTML = '<div class="advisor-drawer-head"><h4>Talk to a Senior Partner</h4><button type="button" class="advisor-drawer-close" aria-label="Close partner desk">&times;</button></div><p style="font-size:12px;color:#3e4f6b;margin-bottom:12px">Select your priority for instant routing:</p><div class="advisor-intent-list"><button type="button" class="advisor-intent-btn" data-intent="Review my Investment Portfolio"><span>Mutual Funds &amp; Wealth</span> ↗</button><button type="button" class="advisor-intent-btn" data-intent="Tax Audit & GST Notice Query"><span>Taxation &amp; Audit</span> ↗</button><button type="button" class="advisor-intent-btn" data-intent="Family Trust & Succession Planning"><span>Will &amp; Succession</span> ↗</button><button type="button" class="advisor-intent-btn" data-intent="NRI Remittance & India Wealth Advisory"><span>NRI Advisory</span> ↗</button></div>';
     document.body.appendChild(drawer);
 
     drawerTrigger.addEventListener('click', function(){ drawer.classList.toggle('open'); });
@@ -167,44 +169,6 @@
       }, { threshold: 0.6 });
       eyebrows.forEach(function (el) { eo.observe(el); });
     } else eyebrows.forEach(function (el) { el.classList.add('in'); });
-
-    /* Cursor glow on cards */
-    if (window.matchMedia('(hover:hover)').matches) {
-      $$('.service, .tax-card, .practice-card, .prod-card, .build-card, .serve-card, .run-card, .step-card, .benefit-card, .city-card').forEach(function (c) {
-        c.classList.add('has-glow');
-        var g = document.createElement('span');
-        g.className = 'glow-layer';
-        c.insertBefore(g, c.firstChild);
-        c.addEventListener('mousemove', function (e) {
-          var r = c.getBoundingClientRect();
-          c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-
-      /* Magnetic Pull on Primary Action Buttons */
-      $$('.cta.red, .pill.red, .btn-submit').forEach(function(btn){
-        btn.addEventListener('mousemove', function(e){
-          var r = btn.getBoundingClientRect();
-          var x = (e.clientX - (r.left + r.width / 2)) * 0.28;
-          var y = (e.clientY - (r.top + r.height / 2)) * 0.28;
-          btn.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
-        });
-        btn.addEventListener('mouseleave', function(){
-          btn.style.transform = '';
-        });
-      });
-    }
-
-    /* Footer wave divider */
-    var footer = $('footer');
-    if (footer) {
-      var wv = document.createElement('div');
-      wv.className = 'wave-divider';
-      wv.setAttribute('aria-hidden', 'true');
-      wv.innerHTML = '<svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 28C240 62 480 0 720 22s480 40 720 6V60H0z" fill="#e31e24" opacity=".9"/><path d="M0 40C260 12 520 56 780 38s440-26 660-4V60H0z" fill="#040e25"/></svg>';
-      footer.parentNode.insertBefore(wv, footer);
-    }
 
     /* Marquee pause on hover handled by CSS */
 
@@ -270,35 +234,12 @@
         }
       }
 
-      /* Hero parallax & 3D Interactive Mouse Tilt */
+      /* Subtle desktop parallax without 3D tilt text blur */
       var hero = $('.hero');
       var dash = $('.dashboard');
       var heroArt = $('.hero-art');
       if (hero && dash && heroArt && window.innerWidth > 900) {
-        gsap.to(heroArt, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-        
-        var rx = gsap.quickTo(dash, "rotationX", {duration: 0.5, ease: "power2.out"});
-        var ry = gsap.quickTo(dash, "rotationY", {duration: 0.5, ease: "power2.out"});
-        var fc1 = $('.fc1', heroArt), fc2 = $('.fc2', heroArt), fc3 = $('.fc3', heroArt);
-        var f1x = fc1 ? gsap.quickTo(fc1, "x", {duration: 0.6, ease: "power2.out"}) : null;
-        var f1y = fc1 ? gsap.quickTo(fc1, "y", {duration: 0.6, ease: "power2.out"}) : null;
-        var f2x = fc2 ? gsap.quickTo(fc2, "x", {duration: 0.7, ease: "power2.out"}) : null;
-        var f2y = fc2 ? gsap.quickTo(fc2, "y", {duration: 0.7, ease: "power2.out"}) : null;
-
-        heroArt.addEventListener('mousemove', function(e){
-          var rect = heroArt.getBoundingClientRect();
-          var px = (e.clientX - rect.left) / rect.width - 0.5;
-          var py = (e.clientY - rect.top) / rect.height - 0.5;
-          rx(-py * 16);
-          ry(px * 18);
-          if (f1x) { f1x(px * 24); f1y(py * 24); }
-          if (f2x) { f2x(-px * 28); f2y(-py * 28); }
-        });
-        heroArt.addEventListener('mouseleave', function(){
-          rx(0); ry(0);
-          if (f1x) { f1x(0); f1y(0); }
-          if (f2x) { f2x(0); f2y(0); }
-        });
+        gsap.to(heroArt, { yPercent: -5, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       }
 
       /* Dashboard chart draw + value tick */
@@ -364,7 +305,7 @@
       var cardsHtml = stories.map(function (s) {
         return '<article class="story-card"><button type="button" class="story-media" data-vid="' + s[0] + '" aria-label="Play story: ' + s[1] + '"><img src="images/story-' + s[0] + '.webp" alt="' + s[1] + '" loading="lazy" decoding="async"><span class="story-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="story-body"><h4>' + s[1] + '</h4><p>Client story</p></div></article>';
       }).join('');
-      sec.innerHTML = '<div class="wrap"><div class="stories-head"><div><span class="eyebrow">Client Stories</span><h2>In Their Own Words</h2></div><div class="stories-nav"><button type="button" data-dir="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-dir="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg></button></div></div><div class="stories-track">' + cardsHtml + '</div><div class="stories-foot"><a class="btn-red" style="display:inline-block;padding:14px 26px;border-radius:12px;background:#e31e24;color:#fff;font:800 14px Manrope,sans-serif;text-decoration:none" href="https://youtube.com/playlist?list=PLLwDLj_5gqGw&si=alnNhIjy9AAm1LG0" target="_blank" rel="noopener">Read all client stories</a></div></div>';
+      sec.innerHTML = '<div class="wrap"><div class="stories-head"><div><span class="eyebrow">Client Stories</span><h2>In Their Own Words</h2></div><div class="stories-nav"><button type="button" data-dir="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-dir="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button></div></div><div class="stories-track">' + cardsHtml + '</div><div class="stories-foot"><a class="btn-red" style="display:inline-block;padding:12px 24px;border-radius:10px;background:#c81922;color:#fff;font:700 14px Manrope,sans-serif;text-decoration:none" href="https://youtube.com/playlist?list=PLLwDLj_5gqGw&si=alnNhIjy9AAm1LG0" target="_blank" rel="noopener">View all client stories</a></div></div>';
       anchor.parentNode.insertBefore(sec, anchor);
       var trk = $('.stories-track', sec);
       $$('.stories-nav button', sec).forEach(function (b) {

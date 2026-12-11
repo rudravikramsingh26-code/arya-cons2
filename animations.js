@@ -118,315 +118,146 @@
    * ───────────────────────────────────────────────────────── */
   if (typeof ScrollTrigger !== 'undefined') {
 
-    qa('section').forEach(sec => {
-      /* Look for headers in the first .wrap child only — avoids card text */
-      const wrap    = q(':scope > .wrap, :scope > div > .wrap', sec) || sec;
-      const eye     = q(':scope > .eyebrow, :scope > .wrap > .eyebrow, :scope > div > .eyebrow', sec);
-      const h2      = q(':scope > h2, :scope > .wrap > h2, :scope > .wrap > div > h2', sec);
-      const desc    = q(':scope > p:not(.card p):not(.role-card p), :scope > .wrap > p, :scope > .wrap > div > p', sec);
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion) {
+      qa('section').forEach(sec => {
+        const eye  = q(':scope > .eyebrow, :scope > .wrap > .eyebrow, :scope > div > .eyebrow', sec);
+        const h2   = q(':scope > h2, :scope > .wrap > h2, :scope > .wrap > div > h2', sec);
+        const desc = q(':scope > p:not(.card p):not(.role-card p), :scope > .wrap > p, :scope > .wrap > div > p', sec);
 
-      if (!eye && !h2) return;
+        if (!eye && !h2) return;
 
-      const stTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top 85%',
-          toggleActions: 'play none none none',
-          once: true
-        }
+        const stTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 88%',
+            toggleActions: 'play none none none',
+            once: true
+          }
+        });
+
+        if (eye)  stTl.from(eye,  { opacity: 0, y: 8,  duration: 0.36, ease: 'power3.out', clearProps: 'all' });
+        if (h2)   stTl.from(h2,   { opacity: 0, y: 12, duration: 0.44, ease: 'power3.out', clearProps: 'all' }, eye ? '-=0.22' : '0');
+        if (desc && desc !== h2) stTl.from(desc, { opacity: 0, y: 8, duration: 0.40, ease: 'power3.out', clearProps: 'all' }, '-=0.28');
       });
 
-      if (eye)  stTl.from(eye,  { opacity: 0, y: 16, duration: 0.50, clearProps: 'all' });
-      if (h2)   stTl.from(h2,   { opacity: 0, y: 24, duration: 0.65, clearProps: 'all' }, eye ? '-=0.25' : '0');
-      if (desc && desc !== h2) stTl.from(desc, { opacity: 0, y: 16, duration: 0.55, clearProps: 'all' }, '-=0.35');
-    });
+      const GRID_SELECTORS = [
+        '.grid-2',
+        '.grid-3',
+        '.grid-4',
+        '.grid-5',
+        '.why-grid',
+        '.pillars',
+        '.hubs-grid',
+        '.contact-grid',
+        '.career-grid',
+        '.map-grid',
+        '.values-grid',
+        '.feat-list',
+        '.channel-list',
+        '.cred-grid',
+        '.footer-grid',
+      ];
 
-    /* ─────────────────────────────────────────────────────────
-     * 5. STAGGERED GRID / CARD REVEALS
-     *    Active ONLY on desktop screens (>992px) to prevent
-     *    invisible/stuck opacity on mobile viewports.
-     * ───────────────────────────────────────────────────────── */
-    const GRID_SELECTORS = [
-      '.grid-2',
-      '.grid-3',
-      '.grid-4',
-      '.grid-5',
-      '.why-grid',
-      '.pillars',
-      '.hubs-grid',
-      '.contact-grid',
-      '.career-grid',
-      '.map-grid',
-      '.values-grid',
-      '.feat-list',
-      '.channel-list',
-      '.cred-grid',
-      '.footer-grid',
-    ];
+      if (window.innerWidth > 992) {
+        GRID_SELECTORS.forEach(sel => {
+          qa(sel).forEach(container => {
+            if (container.closest('.page-hero, .hero')) return;
 
-    if (window.innerWidth > 992) {
-      GRID_SELECTORS.forEach(sel => {
-        qa(sel).forEach(container => {
-          /* Skip grids already inside the page hero */
-          if (container.closest('.page-hero, .hero')) return;
+            const kids = [...container.children];
+            if (!kids.length) return;
 
-          const kids = [...container.children];
-          if (!kids.length) return;
+            gsap.from(kids, {
+              scrollTrigger: {
+                trigger: container,
+                start:   'top 88%',
+                toggleActions: 'play none none none',
+                once: true
+              },
+              opacity:  0,
+              y:        12,
+              duration: 0.44,
+              stagger:  0.045,
+              ease:     'power3.out',
+              clearProps: 'all'
+            });
+          });
+        });
 
-          gsap.from(kids, {
+        qa('.role-card').forEach((card, i) => {
+          gsap.from(card, {
             scrollTrigger: {
-              trigger: container,
+              trigger: card,
               start:   'top 88%',
               toggleActions: 'play none none none',
               once: true
             },
             opacity:  0,
-            y:        32,
-            duration: 0.65,
-            stagger:  0.07,
-            ease:     'power2.out',
-            clearProps: 'all'   // restores full native styles upon completion
+            y:        10,
+            duration: 0.42,
+            delay:    Math.min(i, 5) * 0.045,
+            ease:     'power3.out',
+            clearProps: 'all'
           });
         });
-      });
-    }
+      }
 
-    /* ─────────────────────────────────────────────────────────
-     * 6. ROLE CARDS (career page — stagger from left)
-     * ───────────────────────────────────────────────────────── */
-    if (window.innerWidth > 992) {
-      qa('.role-card').forEach((card, i) => {
-        gsap.from(card, {
+      qa('.cta-banner, .consult-strip, .form-box').forEach(el => {
+        gsap.from(el, {
           scrollTrigger: {
-            trigger: card,
+            trigger: el,
             start:   'top 88%',
             toggleActions: 'play none none none',
             once: true
           },
           opacity:  0,
-          x:        -30,
-          duration: 0.65,
-          delay:    i * 0.06,
-          ease:     'power2.out',
+          y:        12,
+          duration: 0.46,
+          ease:     'power3.out',
           clearProps: 'all'
         });
       });
-    }
 
-    /* ─────────────────────────────────────────────────────────
-     * 7. PERK CARDS (career page — image scale-up)
-     * ───────────────────────────────────────────────────────── */
-    qa('.perk-card').forEach(card => {
-      const img = q('img', card);
-      if (img) {
-        gsap.from(img, {
-          scrollTrigger: {
-            trigger: card,
-            start:   'top 88%',
-            toggleActions: 'play none none none'
-          },
-          scale:    1.08,
-          duration: 0.85,
-          ease:     'power2.out',
-          clearProps: 'transform'
-        });
-      }
-    });
-
-    /* ─────────────────────────────────────────────────────────
-     * 8. QUOTE BOXES — slide in from left
-     * ───────────────────────────────────────────────────────── */
-    qa('.quote-box').forEach(box => {
-      gsap.from(box, {
-        scrollTrigger: {
-          trigger: box,
-          start:   'top 87%',
-          toggleActions: 'play none none none'
-        },
-        opacity:  0,
-        x:        -36,
-        duration: 0.85,
-        ease:     'power3.out',
-        clearProps: 'all'
-      });
-    });
-
-    /* ─────────────────────────────────────────────────────────
-     * 9. CTA BANNERS — rise + slight scale
-     * ───────────────────────────────────────────────────────── */
-    qa('.cta-banner, .consult-strip').forEach(banner => {
-      gsap.from(banner, {
-        scrollTrigger: {
-          trigger: banner,
-          start:   'top 87%',
-          toggleActions: 'play none none none'
-        },
-        opacity:  0,
-        y:        44,
-        scale:    0.97,
-        duration: 0.85,
-        ease:     'power3.out',
-        clearProps: 'all'
-      });
-    });
-
-    /* ─────────────────────────────────────────────────────────
-     * 10. CONTACT / FORM BOXES — pop up
-     * ───────────────────────────────────────────────────────── */
-    qa('.form-box').forEach(box => {
-      gsap.from(box, {
-        scrollTrigger: {
-          trigger: box,
-          start:   'top 87%',
-          toggleActions: 'play none none none'
-        },
-        opacity:  0,
-        y:        36,
-        duration: 0.80,
-        ease:     'power2.out',
-        clearProps: 'all'
-      });
-    });
-
-    /* ─────────────────────────────────────────────────────────
-     * 11. MAP CARDS — fade + scale
-     * ───────────────────────────────────────────────────────── */
-    qa('.map-card').forEach((card, i) => {
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start:   'top 88%',
-          toggleActions: 'play none none none'
-        },
-        opacity:  0,
-        scale:    0.95,
-        y:        28,
-        duration: 0.75,
-        delay:    i * 0.10,
-        ease:     'power2.out',
-        clearProps: 'all'
-      });
-    });
-
-    /* ─────────────────────────────────────────────────────────
-     * 12. CHANNEL CARDS (contact page) — slide from left
-     * ───────────────────────────────────────────────────────── */
-    qa('.channel-card').forEach((card, i) => {
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start:   'top 89%',
-          toggleActions: 'play none none none'
-        },
-        opacity:  0,
-        x:        -22,
-        duration: 0.60,
-        delay:    i * 0.07,
-        ease:     'power2.out',
-        clearProps: 'transform'
-      });
-    });
-
-    /* ─────────────────────────────────────────────────────────
-     * 13. TICKER / MARQUEE STRIP — fade up
-     * ───────────────────────────────────────────────────────── */
-    const ticker = q('.ticker');
-    if (ticker) {
-      gsap.from(ticker, {
-        scrollTrigger: {
-          trigger: ticker,
-          start:   'top 92%',
-          toggleActions: 'play none none none'
-        },
-        opacity:  0,
-        y:        18,
-        duration: 0.60,
-        clearProps: 'all'
+      window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
       });
     }
-
-    /* Client logo strip */
-    const clientStrip = q('.client-strip');
-    if (clientStrip) {
-      gsap.from(clientStrip, {
-        scrollTrigger: {
-          trigger: clientStrip,
-          start:   'top 90%',
-          toggleActions: 'play none none none'
-        },
-        opacity:  0,
-        y:        22,
-        duration: 0.65,
-        clearProps: 'all'
-      });
-    }
-
-    /* ─────────────────────────────────────────────────────────
-     * 14. FOOTER ENTRANCE
-     * ───────────────────────────────────────────────────────── */
-    const footer = q('footer');
-    if (footer && window.innerWidth > 992) {
-      const footGrid = q('.footer-grid', footer);
-      if (footGrid) {
-        gsap.from([...footGrid.children], {
-          scrollTrigger: {
-            trigger: footer,
-            start:   'top 90%',
-            toggleActions: 'play none none none',
-            once: true
-          },
-          opacity:  0,
-          y:        28,
-          stagger:  0.08,
-          duration: 0.65,
-          ease:     'power2.out',
-          clearProps: 'all'
-        });
-      }
-    }
-
-    /* Refresh ScrollTrigger trigger coordinates when images/fonts finish loading */
-    window.addEventListener('load', () => {
-      ScrollTrigger.refresh();
-    });
 
   } /* end ScrollTrigger block */
 
-  /* ─────────────────────────────────────────────────────────
-   * 15. COUNTERS — GSAP-powered smooth roll-up
-   *     Replaces old rAF counter; works with or without ST
-   * ───────────────────────────────────────────────────────── */
   initCounters();
 
   function initCounters() {
     const els = qa('.counter[data-target]');
     if (!els.length) return;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* If ScrollTrigger is available, trigger on scroll; else trigger immediately */
     els.forEach(el => {
       const target   = parseFloat(el.getAttribute('data-target')) || 0;
       const isLarge  = target >= 1000;
       const isFloat  = !Number.isInteger(target);
       const obj      = { val: 0 };
 
+      function formatVal(v) {
+        if (isLarge) return Math.round(v).toLocaleString('en-IN') + '+';
+        if (isFloat) return v.toFixed(1) + '%';
+        return Math.round(v) + '+';
+      }
+
       function runCounter() {
+        if (reduced || typeof gsap === 'undefined') {
+          el.textContent = formatVal(target);
+          return;
+        }
         gsap.to(obj, {
           val:      target,
-          duration: 1.9,
-          ease:     'power2.out',
-          onUpdate() {
-            if (isLarge) {
-              el.textContent = Math.round(obj.val).toLocaleString('en-IN') + '+';
-            } else if (isFloat) {
-              el.textContent = obj.val.toFixed(1) + '%';
-            } else {
-              el.textContent = Math.round(obj.val) + '+';
-            }
-          }
+          duration: 1.4,
+          ease:     'power3.out',
+          onUpdate() { el.textContent = formatVal(obj.val); }
         });
       }
 
-      if (typeof ScrollTrigger !== 'undefined') {
+      if (typeof ScrollTrigger !== 'undefined' && !reduced) {
         ScrollTrigger.create({
           trigger: el,
           start:   'top 88%',
@@ -439,54 +270,6 @@
     });
   }
 
-  /* ─────────────────────────────────────────────────────────
-   * 16. MAGNETIC CARD HOVER (desktop pointer only)
-   *     Cards subtly follow mouse — luxury premium feel
-   * ───────────────────────────────────────────────────────── */
-  if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-
-    const MAGNETIC_SELECTORS = [
-      '.card',
-      '.why-card',
-      '.perk-card',
-      '.value-card',
-      '.info-card',
-      '.reg-card',
-      '.leader-card',
-    ];
-
-    MAGNETIC_SELECTORS.forEach(sel => {
-      qa(sel).forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const rect  = card.getBoundingClientRect();
-          const relX  = (e.clientX - rect.left) / rect.width  - 0.5;
-          const relY  = (e.clientY - rect.top)  / rect.height - 0.5;
-          gsap.to(card, {
-            rotateX: -relY * 5,
-            rotateY:  relX * 7,
-            duration: 0.35,
-            ease:     'power1.out',
-            overwrite: 'auto'
-          });
-        });
-
-        card.addEventListener('mouseleave', () => {
-          gsap.to(card, {
-            rotateX: 0,
-            rotateY: 0,
-            duration: 0.50,
-            ease:     'power2.out',
-            clearProps: 'rotateX,rotateY',
-            overwrite: 'auto'
-          });
-        });
-      });
-    });
-  }
-
-  /* ─────────────────────────────────────────────────────────
-   * 17. HEADER SHADOW ON SCROLL (replaces inline version)
-   * ───────────────────────────────────────────────────────── */
   const headerEl = q('header');
   if (headerEl && typeof ScrollTrigger !== 'undefined') {
     ScrollTrigger.create({
@@ -494,7 +277,7 @@
       end:    '+=1',
       onUpdate: self => {
         headerEl.style.boxShadow =
-          self.progress > 0 ? '0 12px 35px rgba(8,27,69,.09)' : 'none';
+          self.progress > 0 ? '0 10px 28px rgba(11,23,51,.08)' : 'none';
       }
     });
   }
