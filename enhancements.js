@@ -224,43 +224,83 @@
             } else if (ch.nodeType === 1 && ch.tagName !== 'BR') split(ch);
           });
         })(h1);
-        var tl = gsap.timeline({ delay: 0.25 });
-        tl.from($$('.wi', h1), { yPercent: 110, duration: 0.8, ease: 'power3.out', stagger: 0.07 });
+        var tl = gsap.timeline({ delay: 0.08 });
+        tl.from($$('.wi', h1), { yPercent: 105, opacity: 0, duration: 0.72, ease: 'expo.out', stagger: 0.045, clearProps: 'transform,opacity' });
         var ser = $('.serif', h1);
         if (ser) {
           h1.style.setProperty('--ul', 0);
           var u = { v: 0 };
-          tl.to(u, { v: 1, duration: 0.7, ease: 'power2.inOut', onUpdate: function () { ser.style.setProperty('--ul', u.v); } }, '-=0.1');
+          tl.to(u, { v: 1, duration: 0.65, ease: 'power3.out', onUpdate: function () { ser.style.setProperty('--ul', u.v); } }, '-=0.25');
         }
       }
 
-      /* Subtle desktop parallax without 3D tilt text blur */
-      var hero = $('.hero');
-      var dash = $('.dashboard');
-      var heroArt = $('.hero-art');
-      if (hero && dash && heroArt && window.innerWidth > 900) {
-        gsap.to(heroArt, { yPercent: -5, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-      }
-
-      /* Dashboard chart draw + value tick */
+      /* Dashboard chart draw + value tick on scroll into view */
       var dashEl = $('.dashboard');
       if (dashEl) {
         var paths = $$('svg path', dashEl);
-        paths.forEach(function (p) {
-          var fillAttr = p.getAttribute('fill');
-          if (fillAttr && fillAttr !== 'none') {
-            gsap.from(p, { opacity: 0, duration: 1.2, delay: 1.6 });
-          } else if (p.getTotalLength) {
-            var L = p.getTotalLength();
-            gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.8, delay: 1.0, ease: 'power2.out' });
+        var dv = $('.dash-value', dashEl);
+        var runDash = function () {
+          paths.forEach(function (p) {
+            var fillAttr = p.getAttribute('fill');
+            if (fillAttr && fillAttr !== 'none') {
+              gsap.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.9, delay: 0.35, ease: 'power2.out' });
+            } else if (p.getTotalLength) {
+              var L = p.getTotalLength();
+              gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.35, ease: 'expo.out' });
+            }
+          });
+          if (dv) {
+            var o2 = { v: 0 };
+            dv.textContent = '\u20B9 0.00 Cr';
+            gsap.to(o2, { v: 14.85, duration: 1.4, ease: 'power3.out', onUpdate: function () { dv.textContent = '\u20B9 ' + o2.v.toFixed(2) + ' Cr'; } });
+          }
+        };
+        ScrollTrigger.create({
+          trigger: dashEl,
+          start: 'top 84%',
+          once: true,
+          onEnter: runDash
+        });
+      }
+
+      /* Intelligence 10-bar stagger wave + Goal Readiness conic sweep */
+      var intelBars = $$('.intelligence .bars .bar');
+      if (intelBars.length) {
+        gsap.fromTo(intelBars,
+          { scaleY: 0, opacity: 0.25 },
+          {
+            scaleY: 1,
+            opacity: 1,
+            duration: 0.72,
+            stagger: 0.055,
+            ease: 'expo.out',
+            clearProps: 'opacity',
+            scrollTrigger: { trigger: '.intelligence .bars', start: 'top 86%', once: true }
+          }
+        );
+      }
+
+      var intelRing = $('.intelligence .ring');
+      if (intelRing) {
+        var ringStrong = $('strong', intelRing);
+        var ringState = { pct: 0 };
+        intelRing.style.setProperty('--goal-pct', 0);
+        ScrollTrigger.create({
+          trigger: intelRing,
+          start: 'top 86%',
+          once: true,
+          onEnter: function () {
+            gsap.to(ringState, {
+              pct: 73,
+              duration: 1.35,
+              ease: 'power3.out',
+              onUpdate: function () {
+                intelRing.style.setProperty('--goal-pct', ringState.pct.toFixed(1));
+                if (ringStrong) ringStrong.textContent = Math.round(ringState.pct) + '%';
+              }
+            });
           }
         });
-        var dv = $('.dash-value', dashEl);
-        if (dv) {
-          var o2 = { v: 0 };
-          dv.textContent = '\u20B9 0.00 Cr';
-          gsap.to(o2, { v: 14.85, duration: 1.9, delay: 1.0, ease: 'power2.out', onUpdate: function () { dv.textContent = '\u20B9 ' + o2.v.toFixed(2) + ' Cr'; } });
-        }
       }
 
       /* Services "How an engagement runs" progress */
@@ -305,7 +345,7 @@
       var cardsHtml = stories.map(function (s) {
         return '<article class="story-card"><button type="button" class="story-media" data-vid="' + s[0] + '" aria-label="Play story: ' + s[1] + '"><img src="images/story-' + s[0] + '.webp" alt="' + s[1] + '" loading="lazy" decoding="async"><span class="story-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button><div class="story-body"><h4>' + s[1] + '</h4><p>Client story</p></div></article>';
       }).join('');
-      sec.innerHTML = '<div class="wrap"><div class="stories-head"><div><span class="eyebrow">Client Stories</span><h2>In Their Own Words</h2></div><div class="stories-nav"><button type="button" data-dir="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-dir="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button></div></div><div class="stories-track">' + cardsHtml + '</div><div class="stories-foot"><a class="btn-red" style="display:inline-block;padding:12px 24px;border-radius:10px;background:#c81922;color:#fff;font:700 14px Manrope,sans-serif;text-decoration:none" href="https://youtube.com/playlist?list=PLLwDLj_5gqGw&si=alnNhIjy9AAm1LG0" target="_blank" rel="noopener">View all client stories</a></div></div>';
+      sec.innerHTML = '<div class="wrap"><div class="stories-head"><div><span class="eyebrow">Client Stories</span><h2>In Their Own Words</h2></div><div class="stories-nav"><button type="button" data-dir="-1" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-dir="1" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button></div></div><div class="stories-track">' + cardsHtml + '</div><div class="stories-foot"><a class="cta red" style="display:inline-flex;padding:12px 24px;border-radius:10px;background:#c4161c;color:#fff;font:700 14px Manrope,sans-serif;text-decoration:none" href="https://youtube.com/playlist?list=PLLwDLj_5gqGw&si=alnNhIjy9AAm1LG0" target="_blank" rel="noopener">View all client stories</a></div></div>';
       anchor.parentNode.insertBefore(sec, anchor);
       var trk = $('.stories-track', sec);
       $$('.stories-nav button', sec).forEach(function (b) {

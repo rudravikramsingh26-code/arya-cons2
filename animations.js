@@ -136,9 +136,9 @@
           }
         });
 
-        if (eye)  stTl.from(eye,  { opacity: 0, y: 8,  duration: 0.36, ease: 'power3.out', clearProps: 'all' });
-        if (h2)   stTl.from(h2,   { opacity: 0, y: 12, duration: 0.44, ease: 'power3.out', clearProps: 'all' }, eye ? '-=0.22' : '0');
-        if (desc && desc !== h2) stTl.from(desc, { opacity: 0, y: 8, duration: 0.40, ease: 'power3.out', clearProps: 'all' }, '-=0.28');
+        if (eye)  stTl.from(eye,  { opacity: 0, y: 10, duration: 0.44, ease: 'expo.out', clearProps: 'all' });
+        if (h2)   stTl.from(h2,   { opacity: 0, y: 14, duration: 0.56, ease: 'expo.out', clearProps: 'all' }, eye ? '-=0.28' : '0');
+        if (desc && desc !== h2) stTl.from(desc, { opacity: 0, y: 10, duration: 0.48, ease: 'expo.out', clearProps: 'all' }, '-=0.34');
       });
 
       const GRID_SELECTORS = [
@@ -175,10 +175,10 @@
                 once: true
               },
               opacity:  0,
-              y:        12,
-              duration: 0.44,
-              stagger:  0.045,
-              ease:     'power3.out',
+              y:        14,
+              duration: 0.54,
+              stagger:  0.055,
+              ease:     'expo.out',
               clearProps: 'all'
             });
           });
