@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporate Profile — Aarya Consultants | Aarya Group of Companies</title>
+  <meta name="description" content="Official 22-Page Institutional Corporate Profile of Aarya Consultants & Aarya Group of Companies. Fiduciaries for a Lifetime & Beyond.">
+  <link rel="icon" href="images/favicon-1783876190136-01f3cca3.webp">
+
+  <!-- Executive Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root {
+      --primary-blue: #082878;
+      --royal-gradient: linear-gradient(135deg, #071d58 0%, #0e3b9e 55%, #06184a 100%);
+      --gold: #c59b27;
+      --gold-light: #f6e7bc;
+      --gold-foil: linear-gradient(135deg, #d4af37 0%, #f9f0c2 50%, #b8860b 100%);
+      --crimson: #c81e1e;
+      --dark-navy: #04102e;
+      --text-dark: #070d18;
+      --text-body: #0f172a;
+      --text-muted: #334155;
+      --border-soft: #94a3b8;
+      --border-light: #cbd5e1;
+      --surface-soft: #f8fafc;
+      --table-header: #0b378a;
+      --table-alt: #f1f5f9;
+      --font-main: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b1325;
+      color: var(--text-dark);
+      font-family: var(--font-main);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+    img {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    
+    /* Executive Profile Stat & Competency Strips to fill blank space */
+    .profile-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+      flex-shrink: 0;
+    }
+    .profile-meta-card {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid var(--primary-blue);
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .profile-meta-card strong {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-blue);
+      font-weight: 800;
+    }
+    .profile-meta-card span {
+      font-size: 11.8px;
+      color: #0f172a;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .credential-insight-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid var(--primary-blue);
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .credential-insight-item h5 {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .credential-insight-item p {
+      font-size: 11.5px;
+      color: #1e293b;
+      line-height: 1.45;
+      font-weight: 550;
+    }
+
+    
+    /* Pan-India Operational Presence Badges */
+    .city-pill {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-size: 11.2px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      letter-spacing: 0.01em;
+    }
+    .pan-india-strip {
+      background: linear-gradient(135deg, #071d58 0%, #0e3b9e 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px 14px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(8, 27, 69, 0.12);
+      flex-shrink: 0;
+    }
+    .pan-india-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .pan-india-cities {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #f8fafc;
+      text-align: right;
+    }
+
+    /* =========================================================
+       TOP FLOATING COMMAND BAR (WEB VIEW ONLY)
+       ========================================================= */
+    .command-bar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      background: rgba(4, 16, 46, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 9999px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.65);
+      color: #fff;
+    }
+    .cmd-brand {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      border-right: 1px solid rgba(255,255,255,0.25);
+      padding-right: 14px;
+      white-space: nowrap;
+    }
+    .cmd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      white-space: nowrap;
+    }
+    .cmd-btn-pdf {
+      background: var(--gold-foil);
+      color: #04102e;
+      box-shadow: 0 4px 14px rgba(212,175,55,0.4);
+    }
+    .cmd-btn-pdf:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .cmd-btn-wa { background: #25D366; color: #fff; }
+    .cmd-btn-wa:hover { filter: brightness(1.08); }
+    .cmd-btn-back {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .cmd-btn-back:hover { background: rgba(255,255,255,0.22); }
+
+    /* =========================================================
+       DECK CONTAINER & UNIFORM A4 LANDSCAPE SHEET GEOMETRY
+       (1122px x 793px = exact 297mm x 210mm proportion at 96dpi)
+       ========================================================= */
+    .deck-container {
+      max-width: 1122px;
+      margin: 78px auto 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .slide-page {
+      background: #ffffff;
+      width: 1122px;
+      height: 793px;
+      border-radius: 10px;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.65);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 36px 46px 26px 46px;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Subtle executive top accent strip on content slides */
+    .slide-page:not(.cover-slide)::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--gold-foil);
+      z-index: 5;
+    }
+
+    /* Consistent Slide Number Tab */
+    .slide-num-tab {
+      position: absolute;
+      top: 0;
+      right: 46px;
+      width: 48px;
+      height: 58px;
+      background: linear-gradient(180deg, #1d4ed8 0%, #0b378a 100%);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(8, 40, 120, 0.35);
+      border-radius: 0 0 6px 6px;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+      z-index: 10;
+    }
+
+    /* Consistent Header Banner */
+    .slide-banner {
+      background: var(--royal-gradient);
+      color: #ffffff;
+      padding: 15px 76px 15px 24px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(8, 27, 69, 0.14);
+      border-bottom: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .slide-banner h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .slide-banner p {
+      font-size: 12.5px;
+      color: #f8fafc;
+      font-weight: 600;
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    /* Main Slide Body Area — occupies exact space between header and footer */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+    .slide-body.top-aligned {
+      justify-content: flex-start;
+    }
+
+    /* Profile text tuning for uniform fit */
+    .bullet-list.compact-bullets {
+      gap: 8px;
+    }
+    .bullet-list.compact-bullets li {
+      font-size: 12.6px;
+      line-height: 1.5;
+      font-weight: 550;
+      color: #0f172a;
+    }
+    .bullet-list.spacious-bullets {
+      gap: 14px;
+    }
+    .bullet-list.spacious-bullets li {
+      font-size: 13.8px;
+      line-height: 1.64;
+      font-weight: 550;
+      color: #0f172a;
+    }
+
+    /* Uniform Slide Footer */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--border-light);
+      margin-top: 14px;
+      flex-shrink: 0;
+    }
+    .slide-footer-left {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .slide-footer-brand {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================================
+       SHARED CONTENT PRIMITIVES
+       ========================================================= */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bullet-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 13.2px;
+      line-height: 1.56;
+      color: #0f172a;
+      font-weight: 550;
+    }
+    .bullet-list li::before {
+      content: "►";
+      position: absolute;
+      left: 0;
+      color: #1565c0;
+      font-size: 10.5px;
+      top: 3px;
+    }
+
+    .col-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 10px;
+      border-bottom: 2px solid #93c5fd;
+      padding-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section-subhead {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-subhead::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      background: var(--gold);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .cred-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.2px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+    .cred-table th {
+      background: var(--table-header);
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 13px;
+    }
+    .cred-table td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-light);
+      color: #070d18;
+      vertical-align: top;
+      line-height: 1.48;
+      font-size: 12.8px;
+      font-weight: 550;
+    }
+    .cred-table tr:nth-child(even) { background: var(--table-alt); }
+    .cred-table tr:last-child td { border-bottom: none; }
+    .cred-table td ul { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .cred-table td ul li::before {
+      content: "➤ ";
+      color: #1565c0;
+      font-size: 10.5px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* =========================================================
+       SLIDE 1: EXECUTIVE COVER
+       ========================================================= */
+    .cover-slide {
+      background: radial-gradient(circle at 50% 45%, #0e388d 0%, #082058 55%, #030d27 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 46px 52px 34px 52px;
+      border: 2.5px solid var(--gold);
+    }
+    .cover-slide::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .cover-badge-top {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+    .cover-card-white {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 26px 40px;
+      width: 86%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .cover-card-white img {
+      max-width: 100%;
+      max-height: 215px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .cover-group-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.24em;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+    .cover-cities-bar {
+      border-top: 1px solid rgba(212, 175, 55, 0.4);
+      padding-top: 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #e2e8f0;
+      width: 100%;
+      text-transform: uppercase;
+    }
+
+    /* =========================================================
+       SLIDE 2: ABOUT AARYA GROUP
+       ========================================================= */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 315px 1fr;
+      gap: 28px;
+      height: 100%;
+      align-items: stretch;
+    }
+    .journey-sidebar {
+      background: var(--royal-gradient);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 20px 18px;
+      font-size: 11.8px;
+      line-height: 1.48;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--gold);
+    }
+    .journey-sidebar h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold-light);
+      border-bottom: 1px solid rgba(255,255,255,0.22);
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+    }
+    .reg-field { margin-bottom: 6px; }
+    .reg-field strong {
+      display: block;
+      color: #7dd3fc;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1px;
+    }
+    .about-content-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* =========================================================
+       SLIDE 3: VISION, MISSION & VALUES
+       ========================================================= */
+    .vmv-card {
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--primary-blue);
+      border-radius: 10px;
+      padding: 32px 24px;
+      background: var(--surface-soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(8, 27, 69, 0.04);
+    }
+    .vmv-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #e0e7ff;
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin: 0 auto;
+      font-weight: 800;
+    }
+    .vmv-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      letter-spacing: 0.08em;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .vmv-card p {
+      font-size: 13.5px;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    /* =========================================================
+       SLIDE 4: AARYA GROUP ORG TREE
+       ========================================================= */
+    .org-chart-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .org-root {
+      background: var(--royal-gradient);
+      color: #ffffff;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.14em;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(8, 27, 69, 0.18);
+    }
+    .org-stem {
+      width: 2.5px;
+      height: 28px;
+      background: #1565c0;
+    }
+    .org-rail {
+      width: calc(100% - 14.28% + 2px);
+      height: 2.5px;
+      background: #1565c0;
+    }
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+    .branch-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .branch-drop {
+      width: 2.5px;
+      height: 22px;
+      background: #1565c0;
+      position: relative;
+    }
+    .branch-drop::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 7px solid #1565c0;
+    }
+    .branch-card {
+      width: 100%;
+      flex: 1;
+      min-height: 240px;
+      border: 1px solid #bfdbfe;
+      border-top: 3px solid var(--primary-blue);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 18px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(8, 27, 69, 0.04);
+    }
+    .branch-col:nth-child(even) .branch-card {
+      background: #eff6ff;
+      border-top-color: var(--gold);
+    }
+    .branch-name {
+      font-weight: 800;
+      color: var(--primary-blue);
+      font-size: 11.2px;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+    .branch-sub {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 10.5px;
+      line-height: 1.42;
+    }
+
+    /* =========================================================
+       SLIDES 5-10: LEADERSHIP PROFILES
+       ========================================================= */
+    .profile-header-banner {
+      background: var(--royal-gradient);
+      color: #ffffff;
+      padding: 14px 74px 14px 22px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .profile-id-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .profile-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--gold-light);
+    }
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .profile-header-banner h2 {
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .profile-contact-meta {
+      text-align: right;
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    .profile-contact-meta strong {
+      font-size: 16px;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .profile-col-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 16px 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================
+       SLIDES 11-13: SERVICE OFFERINGS
+       ========================================================= */
+    .service-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--primary-blue);
+      border-radius: 8px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .service-card h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 5px;
+    }
+    .advisory-pillar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 24px;
+      width: 100%;
+    }
+    .advisory-pillar {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--primary-blue);
+      border-radius: 8px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 3px 10px rgba(8, 27, 69, 0.03);
+    }
+    .advisory-num {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      background: #082878;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .advisory-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--primary-blue);
+    }
+
+    /* =========================================================
+       SLIDE 19: AFFILIATIONS
+       ========================================================= */
+    .affil-card {
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--primary-blue);
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+    }
+    .affil-card h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 10px;
+      border-bottom: 1.5px solid #bfdbfe;
+      padding-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .affil-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6.5px;
+    }
+    .affil-card ul li {
+      font-size: 12.6px;
+      color: #0f172a;
+      font-weight: 550;
+    }
+    .affil-card ul li::before {
+      content: "➤ ";
+      color: #1565c0;
+      font-size: 10.5px;
+    }
+
+    /* =========================================================
+       SLIDES 20-21: CORPORATE OFFICE & TEAM GALLERIES
+       ========================================================= */
+    .office-gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+    }
+    .office-photo-card {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 6px 16px rgba(8, 27, 69, 0.08);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+    .office-photo-card img {
+      width: 100%;
+      height: 202px;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+    .office-photo-cap {
+      padding: 7px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .team-showcase {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 10px 26px rgba(8, 27, 69, 0.1);
+      background: #ffffff;
+    }
+    .team-showcase img {
+      width: 100%;
+      height: 455px;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+    .team-caption-bar {
+      padding: 12px 20px;
+      background: var(--surface-soft);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--text-body);
+    }
+
+    /* =========================================================
+       SLIDE 22: MANDATORY DISCLAIMER & THANK YOU
+       ========================================================= */
+    .disclaimer-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--primary-blue);
+      border-radius: 8px;
+      padding: 20px 24px;
+      font-size: 12.8px;
+      line-height: 1.68;
+      color: #0f172a;
+      font-weight: 550;
+      margin-bottom: 18px;
+    }
+    .disclaimer-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .thank-you-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 32px;
+      background: var(--royal-gradient);
+      color: #ffffff;
+      border-radius: 8px;
+      border: 1.5px solid var(--gold);
+    }
+    .thank-you-word {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+    }
+    .thank-you-contact {
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    /* =========================================================
+       PRINT ENGINE — EXACT A4 LANDSCAPE (297mm x 210mm)
+       ========================================================= */
+    @page {
+      size: 297mm 210mm;
+      margin: 0;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      .deck-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        gap: 0 !important;
+      }
+      .slide-page {
+        width: 297mm !important;
+        height: 210mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .slide-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+
+    /* Responsive Mobile Fallback (Screen Only — Never affects Print or Desktop A4) */
+    @media screen and (max-width: 900px) {
+      .deck-container { padding: 0 12px; }
+      .slide-page { width: 100%; height: auto; min-height: 620px; padding: 24px 20px; }
+      .two-col-grid, .three-col-grid, .about-layout, .advisory-pillar-grid, .office-gallery-grid { grid-template-columns: 1fr; }
+      .branches-grid { grid-template-columns: repeat(2, 1fr); }
+      .org-stem, .org-rail, .branch-drop { display: none; }
+      .slide-num-tab { right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Command Bar -->
+  <aside class="command-bar no-print" aria-label="Deck controls">
+    <span class="cmd-brand">AARYA GROUP · 22 PAGES COMPLETE</span>
+    <button class="cmd-btn cmd-btn-pdf" onclick="window.print()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      Download / Print PDF Brochure
+    </button>
+    <a href="https://wa.me/919038620055?text=Hello%20Aarya%20Consultants,%20I%20have%20reviewed%20your%20Corporate%20Profile%20and%20would%20like%20to%20schedule%20a%20consultation." target="_blank" rel="noopener" class="cmd-btn cmd-btn-wa">
+      Chat on WhatsApp
+    </a>
+    <a href="index.html" class="cmd-btn cmd-btn-back">← Back to Site</a>
+  </aside>
+
+  <div class="deck-container">
+
+    <!-- ==================== SLIDE 01: COVER ==================== -->
+    <section class="slide-page cover-slide">
+      <div class="slide-num-tab">01</div>
+      <div class="cover-badge-top">CORPORATE PROFILE</div>
+
+      <div class="cover-card-white">
+        <img src="images/arya-consultants-jpg-1790597676188-7d47f6c2.webp" alt="Aarya Consultants — A Consortium of Entrepreneurs — Fiduciaries For a Lifetime & Beyond">
+      </div>
+
+      <div class="cover-group-title">AARYA GROUP OF COMPANIES</div>
+
+      <div class="cover-cities-bar">
+        KOLKATA (HQ) &nbsp;·&nbsp; GURUGRAM / NCR &nbsp;·&nbsp; MUMBAI &nbsp;·&nbsp; BENGALURU &nbsp;·&nbsp; NOIDA &nbsp;·&nbsp; GUWAHATI &nbsp;·&nbsp; RANCHI &nbsp;·&nbsp; KALINGANAGAR &nbsp;·&nbsp; SILIGURI &nbsp;·&nbsp; CHANDANNAGAR &nbsp;·&nbsp; LILUAH
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: ABOUT AARYA GROUP ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">02</div>
+
+      <div class="about-layout">
+        <!-- Left Credentials Sidebar -->
+        <aside class="journey-sidebar">
+          <div>
+            <h3>Journey started in 2000….</h3>
+            <div class="reg-field">
+              <strong>Head Office (Registered)</strong>
+              73C, Shyama Prasad Mukherjee Road, Beside Kalighat Post Office, Kolkata 700 026, West Bengal, India<br>
+              Phone: +91 33 2264 5505 · +91 33 3552 5603
+            </div>
+            <div class="reg-field">
+              <strong>Corporate Advisory Centre</strong>
+              C-180, Survey Park, Beside Axis Bank, Kolkata 700 075<br>
+              Mobile: +91 98366 55005 · +91 90386 20055
+            </div>
+            <div class="reg-field">
+              <strong>MSME &amp; UDYAM Numbers</strong>
+              Udyog: WB10D0027936 · Udyam: UDYAM-WB-10-0003535
+            </div>
+            <div class="reg-field">
+              <strong>GSTIN Registration</strong>
+              19ALAPG2727M1Z0
+            </div>
+            <div class="reg-field">
+              <strong>Gurugram / NCR Office</strong>
+              Regus, Welldone Tech Park, Sohna Rd, Sector 49, Gurugram
+            </div>
+          </div>
+          <div style="border-top: 1px solid rgba(255,255,255,0.22); padding-top: 8px;">
+            <div class="reg-field"><strong>E-mail</strong> sanjay.gupta@aaryaconsultants.com</div>
+            <div class="reg-field" style="margin-bottom:0;"><strong>URL</strong> www.aaryaconsultants.com</div>
+          </div>
+        </aside>
+
+        <!-- Main Column -->
+        <div style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="slide-banner" style="margin-bottom:16px;">
+            <h2>About Aarya Group</h2>
+            <p>Two decades of multi-disciplinary fiduciary stewardship across India and abroad</p>
+          </div>
+
+          <div class="slide-body">
+            <div class="about-content-card" style="height:100%;">
+              <ul class="bullet-list" style="gap:15px;">
+                <li style="font-size:13.8px;">Aarya Group is a consortium of entrepreneurs led by Chief Mentor, Sanjay K Gupta providing a wide spectrum of financial, investment, accounting, auditing, estate planning and legal service to the clients in India and abroad since last two decades.</li>
+                <li style="font-size:13.8px;">We have 42 associates supported by a well experienced and qualified team of Financial Consultants, Chartered Accountants, Attorneys, Lawyers and Advocates to cater the needs of various segments of clients by providing customized solutions.</li>
+                <li style="font-size:13.8px;">Our head office is in Kolkata having pan India presence viz Mumbai, Noida (Delhi), Bengaluru, Siliguri, Chandannagar, Liluah and Guwahati.</li>
+                <li style="font-size:13.8px;">We have client centric approach and a robust review and monitoring process to deliver quality service to the clients.</li>
+                <li style="font-size:13.8px;">Our philosophy is ‘Let’s Grow Together’. We believe in the overall growth in health, wealth and happiness for us as well as our clients. We have more than 2000 clients in India and abroad who have reposed faith in us and avail our seamless services.</li>
+              </ul>
+
+              <!-- Operational Presence Badges -->
+              <div style="margin-top:14px; padding-top:12px; border-top:1.5px solid #cbd5e1;">
+                <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary-blue); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                  <span>📍 Pan-India Operational Presence &amp; Regional Network Desks:</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <span class="city-pill">🏛️ Kolkata (Head Office)</span>
+                  <span class="city-pill">🏢 Gurugram (NCR Desk)</span>
+                  <span class="city-pill">🏙️ Mumbai</span>
+                  <span class="city-pill">🏙️ Bengaluru</span>
+                  <span class="city-pill">🏢 Noida (Delhi NCR)</span>
+                  <span class="city-pill">🌄 Guwahati</span>
+                  <span class="city-pill">📍 Ranchi</span>
+                  <span class="city-pill">🏭 Kalinganagar</span>
+                  <span class="city-pill">🏔️ Siliguri</span>
+                  <span class="city-pill">📍 Chandannagar</span>
+                  <span class="city-pill">📍 Liluah</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-footer">
+            <span class="slide-footer-left">Corporate Profile · Aarya Group of Companies</span>
+            <span class="slide-footer-brand">Aarya Consultants</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: VISION AND MISSION STATEMENT ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">03</div>
+
+      <div class="slide-banner">
+        <h2>Vision and Mission Statement</h2>
+        <p>Acting as a fiduciary, we shape optimised financial solutions for a lifetime and beyond</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="three-col-grid" style="height: 410px;">
+          <div class="vmv-card">
+            <div class="vmv-icon">👁️</div>
+            <h3>OUR VISION</h3>
+            <p><strong>To be the most preferred and referred brand</strong></p>
+            <p>We aspire to grow together with our clients and associates not only in wealth but overall happiness.</p>
+          </div>
+
+          <div class="vmv-card" style="border-top-color: #0284c7;">
+            <div class="vmv-icon" style="background:#e0f2fe; color:#0284c7;">🎯</div>
+            <h3 style="color:#0284c7">OUR MISSION</h3>
+            <p><strong>To build and maintain stable financial future for our esteemed clients</strong></p>
+            <p>Keeping in mind of their individual needs and in alignment with their personal preferences.</p>
+          </div>
+
+          <div class="vmv-card" style="border-top-color: #c59b27;">
+            <div class="vmv-icon" style="background:#fef3c7; color:#92400e;">⚖️</div>
+            <h3 style="color:#92400e">OUR VALUES</h3>
+            <p><strong>Client focused and centric activities</strong></p>
+            <p><strong>Ethics, honesty and integrity always</strong></p>
+            <p><strong>Growth as theme in whatever we do</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Corporate Profile · Vision, Mission &amp; Values</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 04: AARYA GROUP OF COMPANIES ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">04</div>
+
+      <div class="slide-banner">
+        <h2>Aarya Group of Companies</h2>
+        <p>Multi-venture enterprise spanning financial advisory, legal &amp; estate planning, healthcare &amp; elder care, hospitality, and design</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="org-chart-wrap">
+          <div class="org-root">AARYA GROUP OF COMPANIES</div>
+          <div class="org-stem"></div>
+          <div class="org-rail"></div>
+
+          <div class="branches-grid">
+            <div class="branch-col">
+              <div class="branch-drop"></div>
+              <div class="branch-card">
+                <div class="branch-name">AARYA CONSULTANTS</div>
+                <div class="branch-sub">(Personalised Financial Planning and Optimised Wealth Management Services)</div>
+              </div>
+            </div>
+
+            <div class="branch-col">
+              <div class="branch-drop"></div>
+              <div class="branch-card">
+                <div class="branch-name">AARYA FINANCIAL SERVICES</div>
+                <div class="branch-sub">(Distributors of all kind of Investment Solutions)</div>
+              </div>
+            </div>
+
+            <div class="branch-col">
+              <div class="branch-drop"></div>
+              <div class="branch-card">
+                <div class="branch-name">AARYA ESTATE PLANNERS AND LEGAL SERVICES</div>
+                <div class="branch-sub">(Will, Succession Planning, Legal aid and consultancy)</div>
+              </div>
+            </div>
+
+            <div class="branch-col">
+              <div class="branch-drop"></div>
+              <div class="branch-card">
+                <div class="branch-name">AARYA HOSPITALITY SERVICES</div>
+                <div class="branch-sub">(Best in Food, beverage, catering and hospitality services)</div>
+              </div>
+            </div>
+
+            <div class="branch-col">
+              <div class="branch-drop"></div>
+              <div class="branch-card">
+                <div class="branch-name">CHAI PE CHARCHA</div>
+                <div class="branch-sub">(Chain of Cafeterias)</div>
+              </div>
+            </div>
+
+            <div class="branch-col">
+              <div class="branch-drop"></div>
+              <div class="branch-card" style="background:#fff7ed; border-top-color:#ea580c;">
+                <div class="branch-name" style="color:#c2410c;">SAMMAN OLDERCARE</div>
+                <div class="branch-sub">(Comprehensive Home Healthcare, Intellectual Companionship, Daily Assistance &amp; Fiduciary Senior Care)</div>
+              </div>
+            </div>
+
+            <div class="branch-col">
+              <div class="branch-drop"></div>
+              <div class="branch-card">
+                <div class="branch-name">OPULENT SPACEEDGE</div>
+                <div class="branch-sub">(For world class interior designing and execution solution)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Corporate Profile · Enterprise Structure</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 05: CHAIRMAN'S PROFILE (SANJAY K GUPTA) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">05</div>
+
+      <div class="profile-header-banner">
+        <div class="profile-id-left">
+          <div class="profile-avatar">
+            <img src="images/whatsapp-image-2026-08-05-at-19-19-37-1785937839084-fc26458e.webp" alt="Sanjay K Gupta">
+          </div>
+          <div>
+            <h2>Chairman’s Profile</h2>
+            <p style="font-size:12px; color:#cbd5e1;">Managing Partner &amp; Chief Mentor</p>
+          </div>
+        </div>
+        <div class="profile-contact-meta">
+          <strong>Sanjay K Gupta</strong>
+          Tel: +91 33 2264 5505, +91 33 3552 5603<br>
+          Mobile: +91 98366 55005, +91 82403 97373<br>
+          Email: sanjay.gupta@aaryaconsultants.com
+        </div>
+      </div>
+
+      <div class="slide-body top-aligned">
+        <div class="two-col-grid" style="height:100%;">
+          <div class="profile-col-box">
+            <div class="col-title">Profile</div>
+            <ul class="bullet-list">
+              <li>Sanjay, a NISM’s Level 10A - Investment Advisor, is Managing Partner and Chief Mentor of Aarya Consultants. He has more than 20 years of professional experience in financial planning, wealth portfolio management, succession planning, providing customised financial solutions to a wide range of Indian and NRI clients.</li>
+              <li>Sanjay is a Certified Financial Consultant, LUTCF &amp; Financial Services Specialist from The American College and Chartered Inheritance &amp; Succession Planner from American Academy of Financial Management. He is Court Of the Table qualifier of the MDRT, the world’s largest and prestigious Association of Finance Professionals, based in US.</li>
+              <li>He has participated in various training programs in US and several countries on Financial Planning, Wealth Management, client service and soft skills etc.</li>
+              <li>Sanjay has been recognized with numerous awards and citations in various parts of the world for his committed and excellent client service.</li>
+            </ul>
+          </div>
+
+          <div class="profile-col-box">
+            <div class="col-title">Professional Experience</div>
+            <p style="font-size:12.5px; margin-bottom:10px; color:#1e293b; font-weight:600;">He has been successfully leading a team of highly motivated professionals to provide consistent, seamless and customised financial solutions and services to a number of clients.</p>
+            <ul class="bullet-list">
+              <li>Successfully advised numerous clients about financial planning, portfolio management, insurance and increasing overall wealth to the satisfaction of the clients.</li>
+              <li>Sanjay has been handling client relationships by ensuring quality services as per the needs of the client.</li>
+              <li>Wide exposure of smoothly leading teams on various bookkeeping, accounting, legal and statutory compliance assignments.</li>
+              <li>His key clients include Tous Les Jours Confort (TLJC), Dufferin Rajendra Old Cadets Association, Calcutta (DROCA), Pearl Dental Clinic, Mlinda Charitable Trust, Mlinda Sustainable Environment Pvt Ltd., Mohan Merchandise, Paul Brothers &amp; Company, ACS Cooling Solutions Pvt Ltd, and a host of Senior Management personnel of large organizations viz. Medica group of Hospitals, Techno India, Cognizant, TCS, Kolkata Port Trust, Hindustan Petroleum Ltd, Peerless group, Emami group, ITC Ltd etc. among others.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Leadership · Chairman’s Profile</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 06: BUSINESS PARTNER (AARYA GUPTA) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">06</div>
+
+      <div class="profile-header-banner">
+        <div class="profile-id-left">
+          <div class="profile-avatar">
+            <img src="images/whatsapp-image-2026-08-05-at-19-16-52--1--1785937800106-0ac3a9a8.webp" alt="Aarya Gupta">
+          </div>
+          <div>
+            <h2>Business Partner’s Profile</h2>
+            <p style="font-size:12px; color:#cbd5e1;">Chief of Innovation &amp; New Business Strategy</p>
+          </div>
+        </div>
+        <div class="profile-contact-meta">
+          <strong>Aarya Gupta</strong>
+          Mobile: +91 62907 16658<br>
+          Email: aarya.gupta@aaryaconsultants.com
+        </div>
+      </div>
+
+            <div class="slide-body top-aligned">
+        <div class="two-col-grid">
+          <div class="profile-col-box">
+            <div class="col-title">Profile &amp; Executive Mandate</div>
+            <p style="font-size:14.5px; font-weight:800; color:var(--primary-blue); margin-bottom:10px;">
+              Chief of Innovation and New Business Strategy · Partner, Aarya Group
+            </p>
+            <p style="font-size:13.2px; color:var(--text-body); line-height:1.68; margin-bottom:12px;">
+              Aarya Gupta directs innovation, technology adoption, and next-generation business expansion across Aarya Group of Companies. He has been instrumental in modernizing institutional advisory workflows, bridging classic fiduciary stewardship with modern digital systems.
+            </p>
+            <p style="font-size:13px; color:var(--text-body); line-height:1.65;">
+              His strategic roadmap integrates proprietary portfolio screening tools, streamlined digital client onboarding, and bespoke asset preservation structures designed specifically for entrepreneurs, modern corporate executives, and global NRI families.
+            </p>
+          </div>
+
+          <div class="profile-col-box">
+            <div class="col-title">Professional Expertise &amp; Focus</div>
+            <ul class="bullet-list" style="gap:10px;">
+              <li><strong>Digital Innovation &amp; Technology:</strong> Spearheading the integration of analytics, digital dashboards, and AI-assisted financial screening to deliver transparency and precision.</li>
+              <li><strong>Next-Gen Wealth Architecture:</strong> Formulating customized multi-generational wealth continuity and succession strategies for modern high-net-worth business dynasties.</li>
+              <li><strong>Zero-Defect "First Time Right" Concept:</strong> Implementing strict operational standards across audit documentation, portfolio allocations, and client reporting.</li>
+              <li><strong>Strategic Cross-Venture Alliances:</strong> Fostering collaboration across corporate advisory, legal planning, elder healthcare (Samman Oldercare), and lifestyle ventures.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Strategic Innovation Impact Strip to fill space -->
+        <div class="profile-meta-strip">
+          <div class="profile-meta-card">
+            <strong>Digital Wealth Strategy</strong>
+            <span>AI-augmented analytics, portfolio rebalancing &amp; digital family office dashboards</span>
+          </div>
+          <div class="profile-meta-card">
+            <strong>Operational Excellence</strong>
+            <span>"First Time Right" zero-defect protocol across compliance and client filings</span>
+          </div>
+          <div class="profile-meta-card">
+            <strong>Cross-Venture Expansion</strong>
+            <span>Strategic alignment across wealth advisory, elder healthcare &amp; corporate governance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Leadership · Business Partner’s Profile</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 07: BUSINESS PARTNER (SWAPNIL YADAV) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">07</div>
+
+      <div class="profile-header-banner">
+        <div class="profile-id-left">
+          <div class="profile-avatar">
+            <img src="images/swapnil-linkedin-pic-1788939055400-59b38e33.webp" alt="Swapnil Yadav">
+          </div>
+          <div>
+            <h2>Business Partner’s Profile</h2>
+            <p style="font-size:12px; color:#cbd5e1;">Chief of Growth &amp; Strategy · Operations Director</p>
+          </div>
+        </div>
+        <div class="profile-contact-meta">
+          <strong>Swapnil Yadav</strong>
+          Mobile: +91 90386 20055<br>
+          Email: swapnil.yadav@aaryaconsultants.com
+        </div>
+      </div>
+
+      <div class="slide-body top-aligned">
+        <div class="two-col-grid">
+          <div class="profile-col-box">
+            <div class="col-title">Profile &amp; Executive Leadership</div>
+            <p style="font-size:14.5px; font-weight:800; color:var(--primary-blue); margin-bottom:10px;">
+              Chief of Growth &amp; Strategy · Operations Director
+            </p>
+            <p style="font-size:13.2px; color:var(--text-body); line-height:1.68; margin-bottom:12px;">
+              Swapnil Yadav is Chief of Growth &amp; Strategy and Operations Director at Aarya Consultants, bringing nearly two decades of executive experience leading People, Finance, and Enterprise Growth across multinational corporate environments.
+            </p>
+            <p style="font-size:13px; color:var(--text-body); line-height:1.65;">
+              He leads institutional partnerships, service delivery optimization, and corporate client relations, establishing rigorous operational standards and agile workflow frameworks across the entire Aarya Group consortium.
+            </p>
+          </div>
+
+          <div class="profile-col-box">
+            <div class="col-title">Professional Experience &amp; Capabilities</div>
+            <ul class="bullet-list" style="gap:10px;">
+              <li><strong>Enterprise Strategic Scaling:</strong> Architecting corporate client onboarding, long-term B2B partnerships, and scalable business delivery systems across India.</li>
+              <li><strong>Operations &amp; Governance Director:</strong> Overseeing cross-functional workflows between Chartered Accountants, Corporate Lawyers, and Wealth Advisors for unified service delivery.</li>
+              <li><strong>Healthcare &amp; Emergency Networks:</strong> Directing doctor networks, tertiary hospital tie-ups, diagnostic lab coordination, and emergency response pipelines for associate initiatives (Samman Oldercare).</li>
+              <li><strong>People Operations &amp; Culture:</strong> Mentoring multidisciplinary professionals, fostering institutional integrity, client confidentiality, and fiduciary excellence.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Strategy & Operations Impact Strip to fill space -->
+        <div class="profile-meta-strip">
+          <div class="profile-meta-card">
+            <strong>Institutional Growth</strong>
+            <span>Enterprise B2B retainerships, strategic alliances &amp; nationwide service expansion</span>
+          </div>
+          <div class="profile-meta-card">
+            <strong>Cross-Venture Leadership</strong>
+            <span>Healthcare alliances, emergency coordination &amp; unified operations management</span>
+          </div>
+          <div class="profile-meta-card">
+            <strong>Operational Governance</strong>
+            <span>Standard operating procedures, high-rigor quality control &amp; rapid-turnaround delivery</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Leadership · Business Partner’s Profile</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 08: BUSINESS PARTNER (RUCHITA KAPOOR) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">08</div>
+
+      <div class="profile-header-banner">
+        <div class="profile-id-left">
+          <div class="profile-avatar">
+            <img src="images/ruchita-1788850767168-ce1ee7a4.webp" alt="Ruchita Kapoor">
+          </div>
+          <div>
+            <h2>Business Partner’s Profile</h2>
+            <p style="font-size:12px; color:#cbd5e1;">Business Development Manager · Family &amp; Institutional Liaison Lead</p>
+          </div>
+        </div>
+        <div class="profile-contact-meta">
+          <strong>Ruchita Kapoor</strong>
+          Mobile: +91 98366 55005<br>
+          Email: ruchita.kapoor@aaryaconsultants.com
+        </div>
+      </div>
+
+      <div class="slide-body top-aligned">
+        <div class="two-col-grid">
+          <div class="profile-col-box">
+            <div class="col-title">Profile &amp; Client Engagement</div>
+            <p style="font-size:14.5px; font-weight:800; color:var(--primary-blue); margin-bottom:10px;">
+              Business Development Manager · Family Liaison Lead
+            </p>
+            <p style="font-size:13.2px; color:var(--text-body); line-height:1.68; margin-bottom:12px;">
+              Ruchita Kapoor leads Business Development and Strategic Client Engagements at Aarya Consultants. With an acute understanding of client requirements, she specializes in institutional growth, tailored financial solution curation, and long-term stakeholder relationship nurturing.
+            </p>
+            <p style="font-size:13px; color:var(--text-body); line-height:1.65;">
+              She serves as the primary liaison between families, corporate patriarchs, and Aarya's specialized legal, tax, and fiduciary teams, ensuring that every financial roadmap is executed with precision, discretion, and compassionate understanding.
+            </p>
+          </div>
+
+          <div class="profile-col-box">
+            <div class="col-title">Professional Expertise &amp; Core Strengths</div>
+            <ul class="bullet-list" style="gap:10px;">
+              <li><strong>Bespoke Client Onboarding:</strong> Formulating customized advisory retainerships for family businesses, MSMEs, charitable institutions, and high-net-worth individuals.</li>
+              <li><strong>Family &amp; NRI Liaison:</strong> Conducting personalized home consultations and structured discovery sessions for overseas NRI families seeking dedicated domestic management.</li>
+              <li><strong>Cross-Department Coordination:</strong> Bridging client expectations with Chartered Accountants, Statutory Auditors, and Legal Advocates for seamless execution.</li>
+              <li><strong>Elder Care Engagement:</strong> Leading family liaison, caregiver-client alignment, and emergency support under Aarya’s associate initiative, Samman Oldercare.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Client Engagement Highlights Strip to fill space -->
+        <div class="profile-meta-strip">
+          <div class="profile-meta-card">
+            <strong>Client Centricity</strong>
+            <span>Tailored advisory structuring, family wealth continuity &amp; personalized consultations</span>
+          </div>
+          <div class="profile-meta-card">
+            <strong>NRI Family Support</strong>
+            <span>Dedicated overseas liaison for domestic asset management, legalities &amp; elder care</span>
+          </div>
+          <div class="profile-meta-card">
+            <strong>Fiduciary Trust</strong>
+            <span>End-to-end coordination ensuring confidential, transparent and compassionate service</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Leadership · Business Partner’s Profile</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 09: HEAD OF ACCOUNTS & AUDIT (AYAN BHATTACHARYA) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">09</div>
+
+      <div class="profile-header-banner">
+        <div class="profile-id-left">
+          <div class="profile-avatar">AB</div>
+          <div>
+            <h2>Head of Accounts &amp; Audit Profile</h2>
+            <p style="font-size:12px; color:#cbd5e1;">Accounts, Taxation &amp; Audit Lead</p>
+          </div>
+        </div>
+        <div class="profile-contact-meta">
+          <strong>Ayan Bhattacharya</strong>
+          Mobile: +91 99031 31915<br>
+          Email: ayan@aaryaconsultants.com
+        </div>
+      </div>
+
+            <div class="slide-body top-aligned">
+        <div class="two-col-grid">
+          <div class="profile-col-box">
+            <div class="col-title">Profile &amp; Professional Credentials</div>
+            <p style="font-size:14.5px; font-weight:800; color:var(--primary-blue); margin-bottom:10px;">
+              Accounts, Taxation &amp; Statutory Audit Practice Lead
+            </p>
+            <p style="font-size:13.2px; color:var(--text-body); line-height:1.68; margin-bottom:12px;">
+              Ayan Bhattacharya is a B.Com Graduate with advanced Certification in Financial Accounting and Management from Calcutta University, alongside professional certifications from the National Stock Exchange (NSE) and AMFI.
+            </p>
+            <p style="font-size:13px; color:var(--text-body); line-height:1.65;">
+              He possesses more than 16 years of rigorous, hands-on experience in Corporate Accounts, Statutory Audit, Direct &amp; Indirect Taxation, and Financial Controllership across capital markets, NBFCs, foreign exchange houses, educational institutions, real estate, and international trading.
+            </p>
+          </div>
+
+          <div class="profile-col-box">
+            <div class="col-title">Professional Experience &amp; Core Domains</div>
+            <ul class="bullet-list" style="gap:10px;">
+              <li><strong>Statutory Accounts &amp; Financial Reporting:</strong> Directing balance sheet finalization, Indian GAAP / Ind AS compliance, and audit readiness for corporate and trust entities.</li>
+              <li><strong>Direct &amp; Indirect Taxation:</strong> Managing full-spectrum corporate and personal tax planning, TDS reconciliations, monthly GST compliance, and annual GST 9/9C filings.</li>
+              <li><strong>Corporate Law &amp; ROC Filings:</strong> Leading Ministry of Corporate Affairs (MCA) compliance, director KYC, statutory register maintenance, and annual ROC returns.</li>
+              <li><strong>Scrutiny &amp; Departmental Representation:</strong> Assisting clients during assessment proceedings, tax scrutiny notices, and appellate documentation before authorities.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Audit & Compliance Practice Highlights Strip to fill space -->
+        <div class="profile-meta-strip">
+          <div class="profile-meta-card">
+            <strong>16+ Years Mastery</strong>
+            <span>Comprehensive expertise across capital markets, NBFCs, real estate &amp; trading</span>
+          </div>
+          <div class="profile-meta-card">
+            <strong>100% On-Time Compliance</strong>
+            <span>Flawless statutory GST, TDS, corporate income tax &amp; MCA filings</span>
+          </div>
+          <div class="profile-meta-card">
+            <strong>Statutory Rigor</strong>
+            <span>Ind AS / GAAP financial statements, internal control audits &amp; scrutiny defense</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Leadership · Head of Accounts &amp; Audit</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: ASSOCIATE'S PROFILE (CA SHYAM SUNDAR LOHIA) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">10</div>
+
+      <div class="profile-header-banner">
+        <div class="profile-id-left">
+          <div class="profile-avatar">
+            <img src="images/aarya-consultants--headshots--1--5-page-0001-1789396374405-f5081414.webp" alt="CA Shyam Sundar Lohia">
+          </div>
+          <div>
+            <h2>Associate’s Profile</h2>
+            <p style="font-size:12px; color:#cbd5e1;">Fellow Chartered Accountant · IFRS &amp; Statutory Assurance</p>
+          </div>
+        </div>
+        <div class="profile-contact-meta">
+          <strong>CA Shyam Sundar Lohia</strong>
+          Mobile: +91 98300 88731<br>
+          Email: sslohia@aaryaconsultants.com
+        </div>
+      </div>
+
+      <div class="slide-body top-aligned">
+        <div class="two-col-grid" style="height:100%;">
+          <div class="profile-col-box">
+            <div class="col-title">Profile</div>
+            <ul class="bullet-list" style="gap:11px;">
+              <li>Lohia Jee, a Fellow Chartered Accountant, is an Associate of the Firm. He has more than 35 years of professional experience in financial audit, concurrent audit, management and operational audits, physical verification of stock &amp; fixed assets, preparation &amp; implementation of SOP &amp; manuals, risk management and project management. He has executed various multi-lateral projects in different parts of India.</li>
+              <li>He has vast experience that ranges across several industries, especially hospitality, metal &amp; mining, manufacturing and service sectors.</li>
+              <li>He has participated in various training programs on Ind AS / IFRS, Analytics, managerial and soft skills etc.</li>
+            </ul>
+          </div>
+
+          <div class="profile-col-box">
+            <div class="col-title">Professional Experience</div>
+            <p style="font-size:12.5px; margin-bottom:10px; color:#1e293b; font-weight:600;">He has successfully led teams of professionals to complete critical assignments across Indian GAAP, IFRS, US GAAP etc. in India and abroad. His profile includes:</p>
+            <ul class="bullet-list">
+              <li>Expertise of Indian GAAP and International GAAP including IFRS. He has also worked on IFRS reporting in India and Bangladesh.</li>
+              <li>Wide exposure of leading teams on various audit and assurance assignments in India.</li>
+              <li>His other key clients have been Apollo Zipper India Ltd (Lalit group of Hotels), International Cholera and Diarrhoeal Disease Research (icddr,b), Fives Stein India Projects Pvt Ltd, Adhunik Metaliks Ltd, Adhunik Power &amp; Natural Resources Ltd., Adhunik Alloys &amp; Power Ltd., Sikkim Mining Corporation, Uranium Corporation of India Ltd, IISCO Kulti Works, Local Government Engineering Department - Bangladesh, World Bank, ADB etc.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Leadership · Associate’s Profile</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: OUR SERVICE OFFERING (PART 1) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">11</div>
+
+      <div class="slide-banner">
+        <h2>Our Service Offering</h2>
+        <p>Personalised financial planning, portfolio management, insurance, accounting, taxation &amp; statutory compliance</p>
+      </div>
+
+      <div class="slide-body top-aligned">
+        <div class="two-col-grid" style="grid-template-rows: 1fr 1fr; gap: 16px; height: 100%;">
+          <div class="service-card">
+            <h4>► Financial Planning</h4>
+            <ul class="bullet-list">
+              <li>Financial Health Check-up</li>
+              <li>Child Future Planning</li>
+              <li>Retirement Planning</li>
+              <li>Estate Planning, Will and Succession</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <h4>► Insurance</h4>
+            <ul class="bullet-list" style="gap:6.5px;">
+              <li>Analysis of Human Life Value &amp; Insurance needs</li>
+              <li>Insurance – life and non-life</li>
+              <li>Vehicle, office / shop / Godown, house, International Travel health</li>
+              <li>Professional Indemnity Insurance</li>
+              <li>Employee Benefits &amp; retention plans</li>
+              <li>Export Import Transit Insurance</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <h4>► Portfolio Management</h4>
+            <ul class="bullet-list">
+              <li>Financial risk analysis and management</li>
+              <li>Mutual Funds / NFOs</li>
+              <li>Stock Trading and IPOs</li>
+              <li>Bonds and Fixed Deposits</li>
+              <li>PPF and Post Office Savings</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <h4>► Book Keeping &amp; Accounting, Taxation, Legal &amp; Statutory Compliance</h4>
+            <ul class="bullet-list" style="gap:7px;">
+              <li>Day to day accounting / preparation of financial statements</li>
+              <li>TDS / GST / PF, ESI – monthly, quarterly, annual compliances</li>
+              <li>PAN / KYC related services</li>
+              <li>Income Tax Return preparation &amp; filing</li>
+              <li>Inheritance planning, registration of deeds, Mutation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Practice Areas · Service Offering (1 of 3)</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: OUR SERVICE OFFERING (PART 2) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">12</div>
+
+      <div class="slide-banner">
+        <h2>Our Service Offering</h2>
+        <p>Institutional advisory spectrum across governance, assurance, and commercial frameworks</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="advisory-pillar-grid">
+          <div class="advisory-pillar">
+            <div class="advisory-num">01</div>
+            <div class="advisory-name">Assurance Services</div>
+          </div>
+          <div class="advisory-pillar">
+            <div class="advisory-num">02</div>
+            <div class="advisory-name">Accounting Advisory Services</div>
+          </div>
+          <div class="advisory-pillar">
+            <div class="advisory-num">03</div>
+            <div class="advisory-name">Taxation Services (Direct and Indirect)</div>
+          </div>
+          <div class="advisory-pillar">
+            <div class="advisory-num">04</div>
+            <div class="advisory-name">Corporate Governance</div>
+          </div>
+          <div class="advisory-pillar">
+            <div class="advisory-num">05</div>
+            <div class="advisory-name">Company Law / RoC</div>
+          </div>
+          <div class="advisory-pillar">
+            <div class="advisory-num">06</div>
+            <div class="advisory-name">Corporate Advisory Services</div>
+          </div>
+          <div class="advisory-pillar">
+            <div class="advisory-num">07</div>
+            <div class="advisory-name">HR &amp; Commercial Advisory Services</div>
+          </div>
+          <div class="advisory-pillar">
+            <div class="advisory-num">08</div>
+            <div class="advisory-name">General Advisory Services</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Practice Areas · Service Offering (2 of 3)</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: OUR SERVICE OFFERING (PART 3) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">13</div>
+
+      <div class="slide-banner">
+        <h2>Our Service Offering</h2>
+        <p>Detailed execution scope: Audit, Accounting, Statutory Compliances &amp; RoC Filings</p>
+      </div>
+
+      <div class="slide-body top-aligned">
+        <div class="section-subhead" style="margin-bottom:12px;">Services provided:</div>
+        <div class="two-col-grid" style="height: calc(100% - 30px);">
+          <div class="service-card" style="justify-content:space-between;">
+            <div>
+              <h4>► Audit</h4>
+              <ul class="bullet-list" style="margin-bottom:16px;">
+                <li>Statutory Audit</li>
+                <li>Tax Audit</li>
+              </ul>
+
+              <h4>► Accounting</h4>
+              <ul class="bullet-list" style="margin-bottom:16px;">
+                <li>Book keeping &amp; Accounting</li>
+                <li>Preparation of Financial Statements</li>
+              </ul>
+
+              <h4>► Statutory compliances</h4>
+              <ul class="bullet-list">
+                <li>TDS</li>
+                <li>GST</li>
+                <li>PF, ESI</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <h4>► ROC compliances</h4>
+            <ul class="bullet-list" style="gap:11px;">
+              <li>AOC 4 (statement of Accounts)</li>
+              <li>MGT 7 (shareholders / directors details)</li>
+              <li>ADT 1 (Auditors appointment)</li>
+              <li>DIR 3 (KYC of directors)</li>
+              <li>INC-22A (Active company - Tagging Identities and verification)</li>
+              <li><strong>Other matters –</strong></li>
+              <li style="padding-left:34px;">Formation of Company/Trust/Societies</li>
+              <li style="padding-left:34px;">Removal of Disqualification of Directors</li>
+              <li style="padding-left:34px;">Striking off name of Company / closure of Company</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Practice Areas · Service Offering (3 of 3)</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: CREDENTIALS (NPO & HEALTHCARE) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">14</div>
+
+      <div class="slide-banner">
+        <h2>Credentials</h2>
+        <p>Not for Profit Organisation (NPO) and Hospitality &amp; Healthcare Engagements</p>
+      </div>
+
+      <div class="slide-body top-aligned" style="gap:10px;">
+        <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap:18px;">
+          <!-- NPO Table -->
+          <div>
+            <div class="section-subhead">Not for Profit Organisation (NPO)</div>
+            <table class="cred-table">
+              <thead>
+                <tr>
+                  <th style="width:52%;">Entity Name</th>
+                  <th>Services Rendered</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Dufferin Rajendra Old Cadets Association (DROCA)</strong></td>
+                  <td><ul><li>Preparation of Financial Statements</li><li>Income Tax Return Filing</li></ul></td>
+                </tr>
+                <tr>
+                  <td><strong>Mlinda Charitable Trust</strong></td>
+                  <td><ul><li>Comprehensive Investment Advisory</li><li>Trust Corpus Structuring</li></ul></td>
+                </tr>
+                <tr>
+                  <td><strong>Mlinda Sustainable Environment Pvt Ltd.</strong></td>
+                  <td><ul><li>Investment &amp; Financial Advisory</li><li>Statutory Compliance Management</li></ul></td>
+                </tr>
+                <tr>
+                  <td><strong>Hamara Grid Private Limited</strong></td>
+                  <td><ul><li>Strategic Investment Advisory</li><li>Accounting Systems Setup</li></ul></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Healthcare & Hospitality Table -->
+          <div>
+            <div class="section-subhead">Hospitality &amp; Healthcare Engagements</div>
+            <table class="cred-table">
+              <thead>
+                <tr>
+                  <th style="width:50%;">Entity Name</th>
+                  <th>Services Rendered</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tous Les Jours Confort (TLJC)</strong></td>
+                  <td><ul><li>Book Keeping &amp; Complete Accounting</li><li>Preparation of Financial Statements</li><li>Facilitating Statutory Audit</li><li>Direct &amp; Indirect Tax Filings</li></ul></td>
+                </tr>
+                <tr>
+                  <td><strong>Pearl Dental Clinic</strong></td>
+                  <td><ul><li>Healthcare Financial Planning</li><li>Practice Accounts &amp; IT Return Filing</li><li>Tax Optimization &amp; Expansion Planning</li></ul></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Practice Framework & Sector Highlights Box to fill empty space -->
+        <div class="credential-insight-box">
+          <div class="credential-insight-item">
+            <h5>Institutional NPO Governance</h5>
+            <p>Specialized advisory for Section 8 companies, public trusts, and registered societies under Sections 12A and 80G of the Income Tax Act, ensuring complete transparency and donor audit readiness.</p>
+          </div>
+          <div class="credential-insight-item">
+            <h5>CSR &amp; FCRA Compliance</h5>
+            <p>Rigorous documentation and filing for foreign contribution monitoring (FCRA), CSR grant utilization certificates, and society annual returns under the West Bengal Societies Registration Act.</p>
+          </div>
+          <div class="credential-insight-item">
+            <h5>Healthcare &amp; Clinical Advisory</h5>
+            <p>Revenue cycle accounting, doctor remuneration frameworks, diagnostic inventory management, and structured tax compliance for medical practices and multi-unit hospitality operators.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Client Credentials · NPO &amp; Healthcare</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: CREDENTIALS (TRADING / EXPORT - IMPORT) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">15</div>
+
+      <div class="slide-banner">
+        <h2>Credentials</h2>
+        <p>Corporate Practice: Trading and Export - Import Entities</p>
+      </div>
+
+      <div class="slide-body top-aligned" style="gap:10px;">
+        <div style="width:100%;">
+          <div class="section-subhead" style="margin-bottom:8px;">Trading &amp; Export - Import Corporate Clients</div>
+          <table class="cred-table" style="font-size:12.6px;">
+            <thead>
+              <tr>
+                <th style="width:48%; padding:8px 16px;">Corporate Entity Name</th>
+                <th style="padding:8px 16px;">Core Institutional Services Rendered</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:7px 16px;"><strong>Mohan Merchandise</strong></td>
+                <td rowspan="8" style="background:#ffffff; vertical-align:middle; padding:14px 22px; border-left:1px solid #cbd5e1;">
+                  <ul style="gap:8px; font-size:13px; font-weight:600; line-height:1.48;">
+                    <li>Financial Planning &amp; Working Capital Advisory</li>
+                    <li>Corporate Investment Advisory &amp; Treasury Management</li>
+                    <li>Corporate Insurance &amp; Risk Mitigation Strategy</li>
+                    <li>Preparation &amp; Finalization of Financial Statements</li>
+                    <li>Corporate Income Tax Planning &amp; Statutory Filing</li>
+                    <li>Comprehensive IT &amp; GST Return Compliance</li>
+                    <li>Export Incentives: MEIS / RoDTEP / Duty Drawback / ROSL</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr><td style="padding:7px 16px;"><strong>Mohan Impressions</strong></td></tr>
+              <tr><td style="padding:7px 16px;"><strong>Radha Krishna Company</strong></td></tr>
+              <tr><td style="padding:7px 16px;"><strong>Ashish Vincom Pvt Ltd.</strong></td></tr>
+              <tr><td style="padding:7px 16px;"><strong>Ashish Industrial Corporation</strong></td></tr>
+              <tr><td style="padding:7px 16px;"><strong>MPVI International</strong></td></tr>
+              <tr><td style="padding:7px 16px;"><strong>Paul Brothers &amp; Company</strong></td></tr>
+              <tr><td style="padding:7px 16px;"><strong>ACS Cooling Solutions Pvt Ltd</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Cross-Border Trade & FEMA Advisory Framework to fill empty space -->
+        <div class="credential-insight-box">
+          <div class="credential-insight-item">
+            <h5>Cross-Border FEMA &amp; RBI Compliance</h5>
+            <p>Advance inward remittance reconciliations, Foreign Inward Remittance Certificates (FIRC), EDPMS / IDPMS regularization, and merchant trade documentation adhering to RBI guidelines.</p>
+          </div>
+          <div class="credential-insight-item">
+            <h5>Export Incentive Monetization</h5>
+            <p>End-to-end liaison with DGFT and Customs for Duty Drawback claims, RoDTEP / RoSCTL scrips, Advance Authorization licenses, and IGST export refund reconciliations.</p>
+          </div>
+          <div class="credential-insight-item">
+            <h5>Trade Finance &amp; Working Capital</h5>
+            <p>Letter of Credit (LC) structuring, Bank Guarantees, post-shipment export credit facilitation, inventory hedging, and transfer pricing documentation for international trade.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Client Credentials · Trading &amp; Export-Import</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 16: CREDENTIALS (SENIOR MANAGEMENT) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">16</div>
+
+      <div class="slide-banner">
+        <h2>Credentials</h2>
+        <p>Personal Wealth &amp; Fiduciary Advisory to Senior Management of Premier Organizations</p>
+      </div>
+
+      <div class="slide-body">
+        <div style="width:100%;">
+          <div class="section-subhead" style="margin-bottom:10px;">Others – Senior management of the following entities</div>
+          <table class="cred-table" style="font-size:13px;">
+            <thead>
+              <tr>
+                <th style="width:50%; padding:10px 18px;">Entity Name</th>
+                <th style="padding:10px 18px;">Services Rendered</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:9px 18px;"><strong>Medica group of Hospitals</strong></td>
+                <td rowspan="11" style="background:#ffffff; vertical-align:middle; padding:24px 28px; border-left:1px solid #cbd5e1;">
+                  <ul style="gap:15px; font-size:14px; font-weight:600;">
+                    <li>Financial planning</li>
+                    <li>Investment Advisory</li>
+                    <li>Insurance</li>
+                    <li>Retirement Planning</li>
+                    <li>Preparation of Financial Statements</li>
+                    <li>Income Tax Planning</li>
+                    <li>IT Return Filing</li>
+                    <li>Inheritance &amp; Succession Planner</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr><td style="padding:9px 18px;"><strong>Techno India group</strong></td></tr>
+              <tr><td style="padding:9px 18px;"><strong>Presto group of Companies</strong></td></tr>
+              <tr><td style="padding:9px 18px;"><strong>Kolkata Port Trust</strong></td></tr>
+              <tr><td style="padding:9px 18px;"><strong>Hindustan Petroleum Ltd</strong></td></tr>
+              <tr><td style="padding:9px 18px;"><strong>ITC Ltd</strong></td></tr>
+              <tr><td style="padding:9px 18px;"><strong>Peerless group</strong></td></tr>
+              <tr><td style="padding:9px 18px;"><strong>ACC Ltd</strong></td></tr>
+              <tr><td style="padding:9px 18px;"><strong>Emami group</strong></td></tr>
+              <tr><td style="padding:9px 18px;"><strong>Marico Ltd</strong></td></tr>
+              <tr><td style="padding:9px 18px;"><strong>Reckitt Benckiser</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Client Credentials · Senior Corporate Leadership</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 17: CHARTERED FIRM'S CREDENTIALS ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">17</div>
+
+      <div class="slide-banner">
+        <h2>Chartered Firm’s Credentials</h2>
+        <p>Statutory, Stock, Internal &amp; Operational Audit Engagements</p>
+      </div>
+
+      <div class="slide-body top-aligned" style="gap:14px;">
+        <div>
+          <div class="section-subhead">Not for Profit Organisation (NPO)</div>
+          <table class="cred-table">
+            <thead><tr><th style="width:65%;">Entity Name</th><th>Audit Engagement</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Dufferin Rajendra Old Cadets Association, Calcutta (DROCA)</strong></td>
+                <td>Statutory Audit</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="section-subhead">Hospitality &amp; Healthcare</div>
+          <table class="cred-table">
+            <thead><tr><th style="width:65%;">Entity Name</th><th>Audit Engagement</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Antarik Veterinary Clinic - Chinsurah</strong></td><td>Internal audit / Cash Audit</td></tr>
+              <tr><td><strong>Medica Pharmacy Pvt Ltd, Kolkata</strong></td><td>Stock Audit</td></tr>
+              <tr><td><strong>Poorvanchal Healthcare Pvt Ltd, (Medica Group), Kolkata</strong></td><td>Internal Audit</td></tr>
+              <tr><td><strong>Gouri Enterprise – Medicine &amp; Pet Foods Distributor, Chinsurah</strong></td><td>Accounts &amp; Internal Audit</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="section-subhead">Educational Institutions</div>
+          <table class="cred-table">
+            <thead><tr><th style="width:65%;">Institution Name</th><th>Engagement</th></tr></thead>
+            <tbody>
+              <tr><td><strong>I. P. MEMORIAL SCHOOL, G T ROAD, LILUAH</strong></td><td>Operations &amp; Accounts with Audit</td></tr>
+              <tr><td><strong>I.P.KIDS, G.T.ROAD, LILUAH</strong></td><td>Operations &amp; Accounts with Audit</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Chartered Credentials · Audit &amp; Assurance</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 18: CHARTERED FIRM'S CREDENTIALS (INDIRECT TAX) ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">18</div>
+
+      <div class="slide-banner">
+        <h2>Chartered Firm’s Credentials</h2>
+        <p>Others – Indirect Tax, Retainership &amp; Corporate Compliance Mandates</p>
+      </div>
+
+      <div class="slide-body">
+        <div style="width:100%;">
+          <div class="section-subhead" style="margin-bottom:14px;">Others – Indirect Tax, retainership etc.</div>
+          <table class="cred-table" style="font-size:13.5px;">
+            <thead>
+              <tr>
+                <th style="width:50%; padding:12px 18px;">Client Entity</th>
+                <th style="width:50%; padding:12px 18px;">Client Entity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:12px 18px;"><strong>M/s MAF Consultants</strong></td><td style="padding:12px 18px;"><strong>M/s Bajrang General &amp; Kirana Stores</strong></td></tr>
+              <tr><td style="padding:12px 18px;"><strong>M/s Homes &amp; Happiness</strong></td><td style="padding:12px 18px;"><strong>M/s Nayan Enterprises</strong></td></tr>
+              <tr><td style="padding:12px 18px;"><strong>M/s Hindustan Corporation</strong></td><td style="padding:12px 18px;"><strong>M/s Youngstar Apparels</strong></td></tr>
+              <tr><td style="padding:12px 18px;"><strong>M/s G K Trading</strong></td><td style="padding:12px 18px;"><strong>M/s IUR &amp; Co.</strong></td></tr>
+              <tr><td style="padding:12px 18px;"><strong>M/s Kesar Enterprises</strong></td><td style="padding:12px 18px;"><strong>M/s Diva Apparels</strong></td></tr>
+              <tr><td style="padding:12px 18px;"><strong>M/s Four Concept</strong></td><td style="padding:12px 18px;"><strong>M/s. The Sports Agency</strong></td></tr>
+              <tr><td style="padding:12px 18px;"><strong>M/s. Black Top &amp; Beyond</strong></td><td style="padding:12px 18px;"><strong>M/s. Ashish Vincom Pvt. Ltd</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Chartered Credentials · Indirect Tax &amp; Retainership</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 19: OUR AFFILIATIONS ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">19</div>
+
+      <div class="slide-banner">
+        <h2>Our Affiliations</h2>
+        <p>Institutional Partnerships across Life Insurance, General/Health Insurance &amp; AMFI Mutual Fund Distribution</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="three-col-grid" style="width:100%;">
+          <div class="affil-card">
+            <h4>Business Associates of</h4>
+            <ul>
+              <li>Bajaj Allianz Life Insurance</li>
+              <li>ICICI Prudential Life Insurance</li>
+              <li>HDFC Standard Life Insurance</li>
+              <li>PNB Metlife</li>
+              <li>Reliance Life Insurance</li>
+              <li>Future Generali Life</li>
+              <li>Aviva Life Insurance</li>
+              <li>Tata AIA Life</li>
+              <li>Max Life Insurance</li>
+              <li>LIC of India</li>
+              <li>SBI Life Insurance</li>
+              <li>Bharti AXA</li>
+            </ul>
+          </div>
+
+          <div class="affil-card" style="border-top-color:#0284c7;">
+            <h4 style="color:#0284c7;">Intermediaries of</h4>
+            <ul>
+              <li>Bajaj Allianz General Insurance</li>
+              <li>New India General Insurance</li>
+              <li>HDFC Ergo Health Insurance</li>
+              <li>Max-Bupa Health Insurance</li>
+              <li>National Insurance</li>
+              <li>Tata AIG General Insurance</li>
+              <li>Royal Sundaram General Insurance</li>
+              <li>ICICI Lombard General Insurance</li>
+              <li>Aditya Birla Health Insurance</li>
+              <li>Care Health Insurance</li>
+              <li>Star Health Insurance</li>
+              <li>SBI General Insurance</li>
+            </ul>
+          </div>
+
+          <div class="affil-card" style="border-top-color:#c59b27;">
+            <h4 style="color:#92400e;">AMFI Registered Broker of</h4>
+            <ul>
+              <li>UTI Mutual Fund</li>
+              <li>ICICI Prudential Mutual Fund</li>
+              <li>HDFC Mutual Fund</li>
+              <li>Reliance Mutual Fund</li>
+              <li>IDFC Mutual Fund</li>
+              <li>Sundaram Mutual Fund</li>
+              <li>Taurus Mutual Fund</li>
+              <li>Birla Sun Life Mutual Fund</li>
+              <li>DSP BR Mutual Fund</li>
+              <li>ICICI Direct</li>
+              <li>PNB HFL Fixed Deposits</li>
+              <li>HDFC Fixed Deposit</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Institutional Relationships · Empaneled Partners</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 20: OUR CORPORATE OFFICE ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">20</div>
+
+      <div class="slide-banner">
+        <h2>Our Corporate Office</h2>
+        <p>Kolkata Head Office at 73C, S.P. Mukherjee Road (Kalighat) &amp; Corporate Advisory Infrastructure at Survey Park</p>
+      </div>
+
+      <div class="slide-body top-aligned" style="gap:10px;">
+        <div class="office-gallery-grid">
+          <div class="office-photo-card">
+            <img src="images/conf-1784705539951-84ab987f.webp" alt="Executive Boardroom at Corporate Office" style="height:185px;">
+            <div class="office-photo-cap">
+              <span>Executive Boardroom &amp; Strategy Room</span>
+              <span style="color:var(--text-muted);">Survey Park Advisory</span>
+            </div>
+          </div>
+
+          <div class="office-photo-card">
+            <img src="images/whatsapp-image-2026-08-03-at-18-32-41-1785762566558-6afe63ce.webp" alt="Awards & NISM/MDRT Credentials Showcase" style="height:185px;">
+            <div class="office-photo-cap">
+              <span>Awards, MDRT Citations &amp; NISM Showcase</span>
+              <span style="color:var(--text-muted);">Recognition Gallery</span>
+            </div>
+          </div>
+
+          <div class="office-photo-card">
+            <img src="images/whatsapp-image-2026-08-03-at-18-30-56-1785762567369-91c0daf3.webp" alt="Private Executive Lounge" style="height:185px;">
+            <div class="office-photo-cap">
+              <span>Private Advisory &amp; Leadership Lounge</span>
+              <span style="color:var(--text-muted);">Client Consultation</span>
+            </div>
+          </div>
+
+          <div class="office-photo-card">
+            <img src="images/working1-1784571581773-93e8d6f3.webp" alt="Operations & Statutory Audit Desk" style="height:185px;">
+            <div class="office-photo-cap">
+              <span>Operations, Compliance &amp; Audit Desk</span>
+              <span style="color:var(--text-muted);">Precision Execution</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pan-India Network Strip -->
+        <div class="pan-india-strip">
+          <div class="pan-india-label">
+            <span>🌐 PAN-INDIA NETWORK &amp; ACTIVE CLIENT PRESENCE:</span>
+          </div>
+          <div class="pan-india-cities">
+            KOLKATA (HQ) · GURUGRAM (NCR) · MUMBAI · BENGALURU · NOIDA · GUWAHATI · RANCHI · KALINGANAGAR · SILIGURI · CHANDANNAGAR · LILUAH
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Infrastructure · Corporate Headquarters</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 21: OUR TEAM ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">21</div>
+
+      <div class="slide-banner">
+        <h2>Our Team</h2>
+        <p>42+ Dedicated Associates, Financial Advisors, Chartered Accountants, Attorneys &amp; Operations Specialists</p>
+      </div>
+
+      <div class="slide-body">
+        <div class="team-showcase">
+          <img src="images/since-2011-jpg-1784715272083-0962f15f.webp" alt="Aarya Consultants Leadership and Team at Corporate Office">
+          <div class="team-caption-bar">
+            <span><strong>Aarya Consultants Consortium Team</strong> — Serving 2,000+ client families across India and internationally</span>
+            <span style="color:var(--primary-blue); font-weight:800;">“Let’s Grow Together”</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">Organization · Our Team</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 22: MANDATORY DISCLAIMER & THANK YOU ==================== -->
+    <section class="slide-page">
+      <div class="slide-num-tab">22</div>
+
+      <div class="slide-banner">
+        <h2>Regulatory Disclosures &amp; Mandatory Disclaimer</h2>
+        <p style="font-style:italic;">
+          This offer document includes certain information obtained from public and private sources and accuracy of the same cannot be warranted without further investigation. Aarya Consultants does not take any liability for any loss / damage suffered by any person by relying on such information contained herein for discussion only.
+        </p>
+      </div>
+
+      <div class="slide-body">
+        <div class="disclaimer-box">
+          <h4>Mandatory Disclaimer</h4>
+          <p>
+            Aarya Consultants as a group endeavors its best efforts to advise the best available products and services in the market as per the client’s needs after going through an extensive and exhaustive process of selection and exclusion of various investments, insurance and service options, and in no way guarantees that the objectives of the investments or service will be achieved. The investments in market linked instruments are subject to market risks and the past returns are not guaranteed to be achieved in future. Customer is requested to read through the detailed brochure and Key Information Memorandum (KIM) and Offer Documents (OD) before investing. Any relevant questions to clarify any doubts will be happily entertained and resolved to maintain trust and transparency. The figures projected will be rounded off for ease on understanding and presentation and the actual values may vary from the figures given in the presentation. The use of complicated terminology and jargons has been intentionally avoided in order to avoid creation of any confusion amongst prospective investors. The detailed information with complete facts and figure and deep insights will be immediately provided as and when asked by our esteemed clients. Feel always free to call us anytime. Our team of qualified, experienced and trained consultants will always be at your service 24 hrs in a day and 7 days in a week.
+          </p>
+        </div>
+
+        <div class="thank-you-bar">
+          <div>
+            <div class="thank-you-word">Thank You</div>
+            <div style="font-size:12.5px; color:#cbd5e1; margin-top:4px; letter-spacing:0.06em;">Fiduciaries For a Lifetime &amp; Beyond</div>
+          </div>
+          <div class="thank-you-contact">
+            <strong style="color:var(--gold-light); font-size:14.5px;">Aarya Consultants — Kolkata Head Office</strong><br>
+            73C, Shyama Prasad Mukherjee Road, Beside Kalighat Post Office, Kolkata - 700 026<br>
+            <strong>Corporate Advisory Centre:</strong> C-180, Survey Park, Beside Axis Bank, Kolkata - 700 075<br>
+            <strong>Gurugram / NCR Office:</strong> Regus, Welldone Tech Park, Sohna Rd, Sector 49, Gurugram<br>
+            Phone: +91 33 2264 5505 · Mobile: +91 98366 55005 / +91 90386 20055<br>
+            Email: info@aaryaconsultants.com / sanjay.gupta@aaryaconsultants.com · Web: www.aaryaconsultants.com
+            <div style="font-size:11px; color:#cbd5e1; margin-top:5px; border-top:1px solid rgba(255,255,255,0.18); padding-top:4px;">
+              <strong>Operational Cities &amp; Regional Desks:</strong> Kolkata (HQ) · Gurugram (NCR) · Mumbai · Bengaluru · Noida · Guwahati · Ranchi · Kalinganagar · Siliguri · Chandannagar · Liluah
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span class="slide-footer-left">© 2000–2026 Aarya Consultants (Aarya Group of Companies). All Rights Reserved.</span>
+        <span class="slide-footer-brand">Aarya Consultants</span>
+      </div>
+    </section>
+
+  </div>
+
+
+  <script>
+    // Ensure 100% font rasterization ready before PDF print trigger
+    window.addEventListener('load', async () => {
+      try {
+        await document.fonts.ready;
+        document.documentElement.classList.add('fonts-loaded');
+        console.log('Executive Typography Ready: Cinzel & Manrope 100% active.');
+      } catch (e) {
+        console.error('Font readiness check:', e);
+      }
+    });
+  </script>
+</body>
+
+</html>

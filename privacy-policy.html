@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="theme-color" content="#081b45">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Aarya Consultants</title>
+  <meta name="description" content="Privacy Policy for Aarya Consultants.">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Manrope:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy: #081b45;
+      --navy-dark: #040e24;
+      --red: #e31e24;
+      --red-hover: #c0141a;
+      --paper: #f8fbff;
+      --paper-2: #eef4fc;
+      --line: rgba(8,27,69,0.08);
+      --white: #ffffff;
+      --max: 1220px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'DM Sans',sans-serif;color:#1e293b;background:var(--paper);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(calc(100% - 48px),var(--max));margin-inline:auto}
+    .eyebrow{font:800 11px/1 Manrope;color:var(--red);letter-spacing:.18em;text-transform:uppercase;display:inline-block;margin-bottom:12px}
+    .serif{font-family:'Playfair Display',serif;font-style:italic}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;flex-shrink:0}
+    .brand-logo-img{height:44px;width:auto;object-fit:contain}
+    .nav-links{display:flex;gap:20px;align-items:center;flex-shrink:0}
+    .nav-links a{font-size:13px;color:#334155;font-weight:600;white-space:nowrap;transition:color .2s ease}
+    .nav-links a:hover{color:var(--red)}
+    .nav-dropdown{position:relative;display:inline-block}
+    .nav-dropdown:hover .dropdown-menu, .nav-dropdown:focus-within .dropdown-menu{display:flex;opacity:1;pointer-events:auto;transform:translateY(0)}
+    .dropdown-menu{display:none;position:absolute;top:100%;left:-15px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 45px rgba(8,27,69,.12);padding:10px;min-width:220px;flex-direction:column;gap:4px;z-index:100;opacity:0;transform:translateY(8px);transition:.25s ease}
+    .dropdown-menu a{padding:8px 12px;border-radius:8px;font-size:12px;font-weight:600;color:var(--navy);transition:.2s}
+    .dropdown-menu a:hover{background:var(--paper-2);color:var(--red)}
+    .nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;white-space:nowrap}
+    .pill{border:1px solid var(--line);background:var(--white);color:var(--navy);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;transition:.25s ease;display:inline-flex;align-items:center;white-space:nowrap}
+    .pill:hover{border-color:var(--navy);background:var(--paper)}
+    .pill.red{background:var(--red);color:white;border-color:var(--red);padding:9px 20px;box-shadow:0 4px 16px rgba(227,30,36,.25)}
+    .pill.red:hover{background:var(--red-hover);border-color:var(--red-hover);transform:translateY(-1px)}
+    .menu{display:none;border:1px solid var(--line);background:var(--white);width:44px;height:44px;border-radius:50%;cursor:pointer;align-items:center;justify-content:center;padding:0;color:var(--navy);box-shadow:0 2px 10px rgba(8,27,69,.06);transition:all .2s ease;flex-shrink:0}
+    .menu:hover{border-color:var(--navy);background:var(--paper)}
+    .mobile-nav-cta{display:none}
+
+    /* Page Hero */
+    .page-hero{background:#081b45;color:white;padding:84px 0 64px;border-bottom:1px solid rgba(255,255,255,.1);text-align:center}
+    .page-hero .eyebrow{color:#ff6b6e}
+    .page-hero h1{font:800 clamp(36px,4.5vw,56px)/1.08 Manrope;margin-bottom:14px;letter-spacing:-.02em}
+    .page-hero p{font-size:17px;color:#c9d7ec;max-width:820px;margin:0 auto 24px;line-height:1.7}
+
+    /* Content Grids */
+    section{padding:80px 0}
+    .section-head{text-align:center;max-width:780px;margin:0 auto 44px}
+    .section-head h2{font:800 clamp(30px,3.6vw,44px)/1.12 Manrope;color:var(--navy);margin-top:8px}
+    .section-head p{color:#546478;font-size:15px;margin-top:10px}
+
+    .tax-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .tax-card{background:white;border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:0 8px 24px rgba(8,27,69,.04);transition:all .3s ease;display:flex;flex-direction:column}
+    .tax-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(8,27,69,.1);border-color:var(--red)}
+    .tax-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#081b45,#162f6b);color:white;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+    .tax-icon svg{width:22px;height:22px}
+    .tax-card h4{font:800 18px Manrope;color:var(--navy);margin-bottom:8px}
+    .tax-card p{font-size:13px;color:#546478;line-height:1.65;margin:0}
+
+    /* Regime Callout */
+    .regime-box{background:linear-gradient(135deg,#081b45,#0d255a);color:white;border-radius:24px;padding:36px;margin:50px 0;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .regime-box h3{font:800 24px Manrope;margin-bottom:8px}
+    .regime-box p{color:#c9d7ec;font-size:14px;max-width:680px;margin:0;line-height:1.7}
+
+    /* Audit Practice */
+    .audit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .audit-card{background:white;border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:0 8px 24px rgba(8,27,69,.04);transition:all .3s ease}
+    .audit-card:hover{transform:translateY(-4px);border-color:rgba(8,27,69,.25)}
+    .audit-card b{display:inline-block;font:800 11px Manrope;letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin-bottom:8px}
+    .audit-card h4{font:800 18px Manrope;color:var(--navy);margin-bottom:8px}
+    .audit-card p{font-size:13px;color:#546478;line-height:1.65;margin:0}
+
+    /* Footer */
+    footer{background:#040e24;color:#a4bad5;padding:70px 0 35px;border-top:1px solid rgba(255,255,255,.08)}
+    .footer-grid{display:grid;grid-template-columns:1.4fr .8fr .9fr 1.1fr;gap:40px}
+    .foot-logo{height:44px;width:auto;margin-bottom:14px}
+    .foot-desc{font-size:13px;line-height:1.7;color:#8da0b8}
+    .foot-col h4{font:700 13px Manrope;text-transform:uppercase;letter-spacing:.12em;color:#fff;margin-bottom:18px}
+    .foot-col a{display:block;color:#8da0b8;font-size:13px;margin-bottom:10px;transition:color .2s}
+    .foot-col a:hover{color:var(--red)}
+    .foot-bottom{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;color:#6d83a1;font-size:10px}
+
+    /* Responsive */
+    @media (max-width: 992px){
+      .tax-grid,.audit-grid{grid-template-columns:repeat(2,1fr)}
+      .regime-box{flex-direction:column;align-items:flex-start}
+      .nav-links{display:none}
+      .nav-actions .pill{display:none !important}
+      .menu{display:flex !important}
+      .nav-links[data-open="1"]{
+        display:flex !important;
+        position:absolute;top:78px;left:14px;right:14px;
+        padding:22px;border-radius:20px;background:white;
+        border:1px solid var(--line);
+        box-shadow:0 24px 60px rgba(8,27,69,.22);
+        flex-direction:column;align-items:stretch;gap:12px;
+        z-index:9999;
+        max-height:calc(100vh - 95px);
+        overflow-y:auto;
+      }
+      .nav-links[data-open="1"] a{padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600;color:var(--navy)}
+      .nav-links[data-open="1"] a:hover{background:var(--paper-2);color:var(--red)}
+      .nav-links[data-open="1"] .dropdown-menu{
+        position:static;display:flex;opacity:1;pointer-events:auto;transform:none;
+        box-shadow:none;border:1px solid var(--line);padding:10px;background:var(--paper);width:100%;border-radius:12px;
+      }
+      .nav-links[data-open="1"] .mobile-nav-cta{
+        display:flex;flex-direction:column;gap:10px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line);
+      }
+      .footer-grid{grid-template-columns:1fr !important}
+    }
+    @media (max-width: 600px){
+      .tax-grid,.audit-grid{grid-template-columns:1fr}
+      .wrap{width:calc(100% - 24px)}
+    }
+  
+    /* GSAP magnetic tilt support */
+    .card, .why-card, .perk-card, .value-card, .info-card, .reg-card, .leader-card, .channel-card {
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+    .grid-2, .grid-3, .grid-4, .grid-5, .why-grid, .pillars, .hubs-grid {
+      perspective: 1200px;
+    }
+</style>
+  <link rel="stylesheet" href="enhancements.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="index.html" class="brand" aria-label="Aarya Consultants home">
+        <img decoding="async" src="images/arya-consultants-jpg-1790597676188-7d47f6c2.webp" alt="Aarya Consultants Logo" class="brand-logo-img" onerror="this.style.opacity='0';this.style.display='none';">
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about-agc.html">About Us</a>
+        <div class="nav-dropdown">
+          <a href="services.html" style="color:var(--red)">Services ▾</a>
+          <div class="dropdown-menu">
+            <a href="services.html">All Services Overview</a>
+            <a href="financial-planning.html">Financial Planning</a>
+            <a href="financial-services.html">Financial Services</a>
+            <a href="taxation.html" style="color:var(--red);font-weight:700">Taxation & Audit</a>
+            <a href="legal-services.html">Legal & Succession</a>
+            <a href="hr-solutions.html">HR Solutions</a>
+            <a href="elderly-care.html">Elderly Care (Samman)</a>
+                      <a href="tools.html">Calculators & Tools</a>
+          </div>
+        </div>
+        <a href="index.html#leadership">Leadership</a>
+        <a href="career.html">Career</a>
+        <a href="contact.html">Contact</a>
+        <div class="mobile-nav-cta">
+          <a class="pill" href="tel:+919038620055" style="justify-content:center;text-align:center">Call +91 90386 20055</a>
+          <a class="pill red" href="contact.html" style="justify-content:center;text-align:center">Book Consultation ↗</a>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a class="pill" href="tel:+919038620055">Call +91 90386 20055</a>
+        <a class="pill red" href="contact.html">Book Consultation ↗</a>
+        <button class="menu" type="button" aria-label="Toggle navigation">
+          <svg class="menu-open-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#081b45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="menu-close-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e31e24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" style="padding:120px 0 60px;background:linear-gradient(155deg,#081b45,#040e25);color:#fff;">
+    <div class="wrap">
+      <div class="eyebrow" style="color:#ff6b70;">Legal & Governance</div>
+      <h1 style="font:800 clamp(32px,4.5vw,52px)/1.1 Manrope,sans-serif;margin:12px 0 14px;color:#fff;">Privacy Policy</h1>
+      <p style="max-width:660px;color:#cbdcf0;font-size:16px;line-height:1.7;">How Aarya Consultants collects, uses, and safeguards client inquiry and advisory information.</p>
+    </div>
+  </section>
+  <section style="padding:72px 0;background:#f8fbff;">
+    <div class="wrap">
+      <div style="background:#fff;border:1px solid rgba(8,27,69,.1);border-radius:24px;padding:38px;box-shadow:0 12px 34px rgba(8,27,69,.07);max-width:920px;line-height:1.8;color:#415065;">
+        <h2 style="color:#081b45;margin-bottom:12px;font-family:Manrope,sans-serif;">1. Information We Collect</h2>
+    <p style="margin-bottom:16px;">When you request a consultation, submit a career application, or use our advisory tools, we collect only the contact details and files you voluntarily provide (such as name, email, phone number, city, and CV).</p>
+    <h2 style="color:#081b45;margin-bottom:12px;font-family:Manrope,sans-serif;">2. Local Portfolio Analysis Privacy</h2>
+    <p style="margin-bottom:16px;">Our browser-based Portfolio Analyzer processes CAS PDFs and OCR data locally on your device. Only scheme lookup names are queried against AMFI/MFAPI for live NAV retrieval unless you explicitly supply your own Gemini API key for optional Vision extraction.</p>
+    <h2 style="color:#081b45;margin-bottom:12px;font-family:Manrope,sans-serif;">3. Contact</h2>
+    <p>For privacy questions, write to <a href="mailto:connect@aaryaconsultants.com" style="color:#e31e24;font-weight:700;">connect@aaryaconsultants.com</a> or call +91 90386 20055.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img decoding="async" src="images/arya-consultants-transparent-white-1790588771793-4be8e1be.webp" alt="Aarya Consultants" class="foot-logo" onerror="this.style.display='none'" />
+        <div class="brand-text" style="color:white;margin-bottom:6px">
+          <strong style="font-size:16px;letter-spacing:.04em;color:white">AARYA CONSULTANTS</strong>
+          <span style="font-size:9px;color:var(--red);letter-spacing:.16em;font-weight:700">Fiduciaries for a lifetime & beyond</span>
+        </div>
+        <p class="foot-desc">A consortium of entrepreneurs and a family of advisors—connecting financial, investment, accounting, audit, legal, and business support around a single client view.</p>
+      </div>
+
+      <div class="foot-col">
+        <h4>Navigation</h4>
+        <a href="index.html">Home</a>
+        <a href="about-agc.html">About Us</a>
+        <a href="services.html">Services Overview</a>
+        <a href="tools.html">Calculators & Tools</a>
+        <a href="index.html#leadership">Leadership</a>
+        <a href="career.html">Careers</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Services</h4>
+        <a href="financial-planning.html">Financial Planning</a>
+        <a href="financial-services.html">Financial Services</a>
+        <a href="taxation.html">Taxation & Audit</a>
+        <a href="legal-services.html">Legal & Succession</a>
+        <a href="hr-solutions.html">HR Solutions</a>
+        <a href="elderly-care.html">Elderly Care (Samman)</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Offices & Contact</h4>
+        <p style="font-size:11px;color:#a4bad5;line-height:1.6;margin-bottom:12px">
+          <strong style="color:#fff;display:block">Kolkata Head Office:</strong>
+          73C, Shyama Prasad Mukherjee Road, beside Kalighat Post Office,<br>Kolkata - 700026, West Bengal
+        </p>
+        <p style="font-size:11px;color:#a4bad5;line-height:1.6;margin-bottom:14px">
+          <strong style="color:#fff;display:block">Gurugram Office:</strong>
+          Regus, Welldone Tech Park, Badshahpur Sohna Rd, Sector 49, Gurugram 122018
+        </p>
+        <a href="tel:+919038620055">+91 90386 20055</a>
+        <a href="mailto:connect@aaryaconsultants.com">connect@aaryaconsultants.com</a>
+        <a href="mailto:gurgaon@aaryaconsultants.com">gurgaon@aaryaconsultants.com</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Aarya Consultants. All rights reserved.</span>
+      <span>Kolkata · Gurugram · Pan-India</span>
+    
+      <div class="foot-legal-links"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-condition.html">Terms &amp; Conditions</a><a href="disclaimer.html">Disclaimer</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menu = document.querySelector('.menu');
+  const links = document.querySelector('.nav-links');
+  const openIcon = menu?.querySelector('.menu-open-icon');
+  const closeIcon = menu?.querySelector('.menu-close-icon');
+
+  menu?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = links.getAttribute('data-open') === '1';
+    if(isOpen){
+      links.removeAttribute('data-open');
+      if(openIcon) openIcon.style.display = 'block';
+      if(closeIcon) closeIcon.style.display = 'none';
+    } else {
+      links.setAttribute('data-open', '1');
+      if(openIcon) openIcon.style.display = 'none';
+      if(closeIcon) closeIcon.style.display = 'block';
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if(links && links.getAttribute('data-open') === '1' && !links.contains(e.target) && !menu?.contains(e.target)){
+      links.removeAttribute('data-open');
+      if(openIcon) openIcon.style.display = 'block';
+      if(closeIcon) closeIcon.style.display = 'none';
+    }
+  });
+</script>
+
+
+<!-- GSAP & ScrollTrigger Animation Engine -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="animations.js"></script>
+<script defer src="enhancements.js"></script>
+
+</body>
+</html>
